@@ -2,7 +2,7 @@ import { useRef, useState, useMemo, forwardRef, useImperativeHandle } from 'reac
 import { FlatList, View, RefreshControl, TouchableOpacity, StyleSheet, type FlatListProps } from 'react-native'
 
 import { SectionLabel, useMobileColors } from '@/components/MobileDesign'
-import { Icon } from '@/components/common/Icon'
+import { PlayButtonIcon } from '@/components/common/Icon'
 import Image from '@/components/common/Image'
 import { NAV_SHEAR_NATIVE_IDS } from '@/config/constant'
 import ListItem from './ListItem'
@@ -135,7 +135,7 @@ export default forwardRef<ListType, ListProps>(({ onRefresh, onLoadMore, onOpenD
       <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('play_all')}
         onPress={() => { void handlePlay(hero.id, hero.source).catch(() => { toast(t('list_error')) }) }}
         style={[styles.heroArrow, { backgroundColor: colors.accent }]}>
-        <Icon name="play" size={17} color={colors.accentInk} />
+        <PlayButtonIcon size={17} color={colors.accentInk} />
       </TouchableOpacity>
     </View>
     {!!list.length && <SectionLabel title={t('mobile_more_playlists')} />}

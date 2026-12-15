@@ -1,5 +1,5 @@
 import { TouchableOpacity } from 'react-native'
-import { Icon } from '@/components/common/Icon'
+import { Icon, PlayButtonIcon } from '@/components/common/Icon'
 import { useIsPlay } from '@/store/player/hook'
 import { useMobileColors } from '@/components/MobileDesign'
 import ThemeGradient from '@/components/MobileDesign/ThemeGradient'
@@ -48,7 +48,7 @@ const TogglePlayBtn = () => {
   return (
     <TouchableOpacity style={[styles.cotrolBtn, accent]} accessibilityRole="button" accessibilityLabel={t(isPlay ? 'mobile_pause' : 'play')} activeOpacity={0.5} onPress={togglePlay}>
       <ThemeGradient variant="button" radius={18} />
-      <Icon name={isPlay ? 'pause' : 'play'} color={ink} size={BTN_SIZE} />
+      <PlayButtonIcon playing={isPlay} color={ink} size={BTN_SIZE} />
     </TouchableOpacity>
   )
 }

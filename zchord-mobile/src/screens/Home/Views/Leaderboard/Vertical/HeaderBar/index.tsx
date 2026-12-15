@@ -2,7 +2,7 @@ import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native'
 import SourceSelector, { type SourceSelectorType } from './SourceSelector'
 import Text from '@/components/common/Text'
-import { Icon } from '@/components/common/Icon'
+import { PlayButtonIcon } from '@/components/common/Icon'
 import { Artwork, MobileButton, useMobileColors } from '@/components/MobileDesign'
 import { useI18n } from '@/lang'
 import { type BoardItem } from '@/store/leaderboard/state'
@@ -58,7 +58,7 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({ onShowBound, onSourc
       </TouchableOpacity>
       <TouchableOpacity style={[styles.play, { backgroundColor: colors.accent }]} accessibilityRole="button"
         accessibilityLabel={t('mobile_play_chart')} onPress={() => { onPlayBound(active.id) }}>
-        <Icon name="play" size={17} color={colors.accentInk} />
+        <PlayButtonIcon size={17} color={colors.accentInk} />
       </TouchableOpacity>
     </View>}
   </View>

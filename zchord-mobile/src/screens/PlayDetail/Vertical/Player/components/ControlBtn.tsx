@@ -1,5 +1,5 @@
 import { TouchableOpacity, View } from 'react-native'
-import { Icon } from '@/components/common/Icon'
+import { Icon, PlayButtonIcon } from '@/components/common/Icon'
 import { useTheme } from '@/store/theme/hook'
 import ThemeGradient from '@/components/MobileDesign/ThemeGradient'
 import { getPalette } from '@/theme/themes/active'
@@ -42,7 +42,7 @@ const TogglePlayBtn = ({ size }: { size: number }) => {
   return (
     <TouchableOpacity style={{ ...styles.cotrolBtn, width: size, height: size, ...accent }} activeOpacity={0.5} onPress={togglePlay}>
       <ThemeGradient variant="button" radius={size / 2} />
-      <Icon name={isPlay ? 'pause' : 'play'} color={palette?.accentInk ?? theme['c-button-font']} rawSize={size * (palette ? 0.52 : 0.7)} />
+      <PlayButtonIcon playing={isPlay} color={palette?.accentInk ?? theme['c-button-font']} rawSize={size * (palette ? 0.52 : 0.7)} />
     </TouchableOpacity>
   )
 }

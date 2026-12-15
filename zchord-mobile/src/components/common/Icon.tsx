@@ -53,6 +53,15 @@ export const Icon = memo(({ size = 15, rawSize, color, style, ...props }: IconPr
 })
 
 
+type PlayButtonIconProps = Pick<IconProps, 'size' | 'rawSize' | 'color'> & { playing?: boolean }
+
+export function PlayButtonIcon({ playing = false, size = 15, rawSize, color }: PlayButtonIconProps) {
+  const glyphSize = rawSize ?? scaleSizeW(size)
+  // The rounded triangle's visual center sits about 0.12 em left of its bounds.
+  const offset = playing ? undefined : { transform: [{ translateX: glyphSize * 0.12 }] }
+  return <Icon name={playing ? 'pause' : 'play'} rawSize={glyphSize} color={color} style={offset} />
+}
+
 export {
   // IconAntDesign,
   // IconEntypo,
