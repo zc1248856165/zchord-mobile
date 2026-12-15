@@ -33,39 +33,45 @@ export default memo(function TrackRow({ track, width, height, detail, interval, 
   const t = useI18n()
   const downloaded = useTrackDownloaded(track)
   const quality = qualityName(track)
-  return <View style={{ width, height, paddingHorizontal: 16, opacity: dimmed && !selecting && !active ? 0.75 : 1 }}>
+  const highlighted = selecting && checked
+  return <View style={{ width, height, paddingHorizontal: 17, opacity: dimmed && !selecting && !active ? 0.75 : 1 }}>
     <View style={[styles.row, {
-      backgroundColor: checked ? colors.selected : 'transparent',
-      borderBottomColor: checked ? 'transparent' : colors.line,
-      borderRadius: checked ? 10 : 0,
-      paddingLeft: checked ? 6 : 0,
+      backgroundColor: highlighted ? colors.selected : 'transparent',
+      borderBottomColor: highlighted ? 'transparent' : colors.line,
+      borderRadius: highlighted ? 11 : 0,
+      marginVertical: highlighted ? 3 : 0,
+      paddingHorizontal: selecting ? 8 : 0,
     }]}>
       <TouchableOpacity style={styles.body} accessibilityRole={selecting ? 'checkbox' : 'button'}
         accessibilityState={selecting ? { checked } : undefined}
         onPress={onPress} onLongPress={selecting ? undefined : onMore}>
         {selecting
-          ? <Icon name={checked ? 'checkbox-marked' : 'checkbox-blank-outline'} size={19} color={checked ? colors.blue : colors.weak} />
+          ? <View style={[styles.checkbox, { borderColor: checked ? colors.blue : colors.weak, backgroundColor: checked ? colors.blue : 'transparent' }]}>
+              {checked && <View style={[styles.tick, { borderColor: colors.background }]} />}
+            </View>
           : rank != null && <Text style={styles.rank} size={12} color={rank <= 3 ? colors.blue : colors.weak}>{String(rank).padStart(2, '0')}</Text>}
-        <Artwork url={track.meta.picUrl} icon={active ? 'play' : 'album'} size={40} />
+        <Artwork url={track.meta.picUrl} icon={active ? 'play' : 'album'} size={Math.min(40, height - 12)} />
         <View style={styles.copy}>
-          <Text size={14} style={styles.title} color={active ? colors.positive : colors.text} numberOfLines={1}>{track.name}</Text>
+          <Text size={14} style={styles.title} color={active && !selecting ? colors.positive : colors.text} numberOfLines={1}>{track.name}</Text>
           <View style={styles.details}>
-            <Text size={11} color={colors.muted} style={styles.artist} numberOfLines={1}>{detail}</Text>
-            {quality && <Text size={9} color={colors.positive} style={styles.quality}>{quality}</Text>}
-            {downloaded && <Text size={9} color={colors.positive} style={styles.quality}>{t('track_downloaded')}</Text>}
+            <Text size={11} color={colors.muted} style={styles.artist} numberOfLines={1}>{selecting && track.singer ? track.singer : detail}</Text>
+            {quality && <Text size={9} color={colors.info} style={styles.quality}>{quality}</Text>}
+            {downloaded && !selecting && <Text size={9} color={colors.info} style={styles.quality}>{t('track_downloaded')}</Text>}
           </View>
         </View>
-        {!!interval && !selecting && <Text size={11} color={colors.muted}>{interval}</Text>}
+        {!!interval && !selecting && <Text style={styles.time} size={11} color={colors.weak}>{interval}</Text>}
       </TouchableOpacity>
       {!selecting && <TouchableOpacity style={styles.more} accessibilityRole="button"
         accessibilityLabel={t('track_menu_open', { name: track.name })} onPress={onMore}>
-        <Icon name="dots-vertical" size={16} color={colors.muted} />
+        <Icon name="dots-vertical" style={styles.dots} size={16} color={colors.muted} />
       </TouchableOpacity>}
     </View>
   </View>
 })
 
 const styles = StyleSheet.create({
+  checkbox: { width: 18, height: 18, alignItems: 'center', justifyContent: 'center', borderRadius: 5, borderWidth: 1.2 },
+  tick: { width: 5, height: 9, marginBottom: 2, borderRightWidth: 1.5, borderBottomWidth: 1.5, transform: [{ rotate: '45deg' }] },
   row: { flex: 1, flexDirection: 'row', alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth },
   body: { flex: 1, height: '100%', flexDirection: 'row', alignItems: 'center', gap: 9 },
   copy: { flex: 1, minWidth: 0 },
@@ -74,5 +80,7 @@ const styles = StyleSheet.create({
   artist: { flexShrink: 1 },
   quality: { fontWeight: '700', flexShrink: 0 },
   rank: { width: 19, textAlign: 'center', fontWeight: '800', fontVariant: ['tabular-nums'] },
+  dots: { transform: [{ rotate: '90deg' }] },
+  time: { fontVariant: ['tabular-nums'] },
   more: { width: 43, height: '100%', alignItems: 'center', justifyContent: 'center' },
 })

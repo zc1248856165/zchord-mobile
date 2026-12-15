@@ -3,7 +3,7 @@ import { memo, useMemo } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import SubTitle from '../../components/SubTitle'
-import CheckBox from '@/components/common/CheckBox'
+import Choice from '../../components/Choice'
 import type { I18n } from '@/lang'
 import { useI18n, langList } from '@/lang'
 import { setLanguage } from '@/core/common'
@@ -21,7 +21,7 @@ const Item = ({ id, name }: {
 }) => {
   const isActive = useActive(id)
   // const [toggleCheckBox, setToggleCheckBox] = useState(false)
-  return <CheckBox marginRight={8} check={isActive} label={name} onChange={() => { setLanguage(id) }} need />
+  return <Choice check={isActive} label={name} onChange={() => { setLanguage(id) }} />
 }
 
 export default memo(() => {

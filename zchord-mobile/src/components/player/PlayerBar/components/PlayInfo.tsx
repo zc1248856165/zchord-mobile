@@ -25,11 +25,11 @@ export function MiniProgress({ isHome }: { isHome: boolean }) {
   }, [isHome]))
 
   const Bar = seek ? Progress : ProgressPlain
-  return <View style={[styles.progress, { backgroundColor: colors.line }]}>
+  return <View pointerEvents={seek ? 'auto' : 'none'} style={[styles.progress, { backgroundColor: colors.line }]}>
     <Bar progress={progress} duration={maxPlayTime} buffered={buffered} tint={colors.accent} />
   </View>
 }
 
 const styles = StyleSheet.create({
-  progress: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 5 },
+  progress: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 3 },
 })

@@ -14,7 +14,7 @@ import Text from '@/components/common/Text'
 import ListItem, { ITEM_HEIGHT } from './ListItem'
 import { createStyle, getRowInfo } from '@/utils/tools'
 import { usePlayInfo, usePlayMusicInfo } from '@/store/player/hook'
-import type { SelectMode } from '@/components/TrackSelection'
+import type { SelectMode, SelectionCount } from '@/components/TrackSelection'
 import { useSettingValue } from '@/store/setting/hook'
 
 type FlatListType = FlatListProps<LX.Music.MusicInfo>
@@ -25,7 +25,7 @@ export interface ListProps {
   onShowMenu: (musicInfo: LX.Music.MusicInfo, index: number) => void
   selecting: boolean
   selectMode: SelectMode
-  onSelectionChange: (selection: { count: number, all: boolean }) => void
+  onSelectionChange: (selection: SelectionCount) => void
 }
 export interface ListType {
   selectAll: (isAll: boolean) => void
@@ -61,6 +61,7 @@ const List = forwardRef<ListType, ListProps>(({
   const [selectedList, setSelectedList] = useState<LX.List.ListMusics>([])
   const selectedListRef = useRef<LX.List.ListMusics>([])
   const rowInfo = useRef(getRowInfo())
+  const showSource = useSettingValue('list.isShowSource')
   const isShowAlbumName = useSettingValue('list.isShowAlbumName')
   const isShowInterval = useSettingValue('list.isShowInterval')
   // console.log('render music list')
@@ -68,7 +69,7 @@ const List = forwardRef<ListType, ListProps>(({
   const updateSelection = useCallback((tracks: LX.List.ListMusics, total: number) => {
     selectedListRef.current = tracks
     setSelectedList(tracks)
-    onSelectionChange({ count: tracks.length, all: total > 0 && tracks.length === total })
+    onSelectionChange({ count: tracks.length, total })
   }, [onSelectionChange])
 
   useImperativeHandle(ref, () => ({
@@ -191,6 +192,7 @@ const List = forwardRef<ListType, ListProps>(({
       selecting={selecting}
       checked={selectedList.includes(item)}
       rowInfo={rowInfo.current}
+      showSource={showSource}
       isShowAlbumName={isShowAlbumName}
       isShowInterval={isShowInterval}
     />

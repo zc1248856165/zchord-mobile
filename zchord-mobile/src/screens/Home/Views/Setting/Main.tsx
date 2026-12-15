@@ -29,14 +29,39 @@ const screens = {
 
 export type SettingScreenIds = keyof typeof screens
 
-export const settingsGroups = [
-  { title: 'settings_group_app', items: ['basic', 'appearance'] },
-  { title: 'settings_group_music', items: ['player', 'lyrics', 'lyric_desktop', 'sources', 'search', 'download', 'list'] },
-  { title: 'settings_group_data', items: ['sync', 'backup'] },
-  { title: 'settings_group_support', items: ['other', 'version', 'about'] },
-] satisfies Array<{
+export const extraSettingsGroups = [
+  {
+    title: 'settings_group_app',
+    items: [
+      { id: 'basic', icon: 'setting' },
+      { id: 'search', icon: 'search-2' },
+      { id: 'list', icon: 'list-order' },
+    ],
+  },
+  {
+    title: 'settings_group_lyrics',
+    items: [
+      { id: 'lyrics', icon: 'lyric-on' },
+      { id: 'lyric_desktop', icon: 'desktop' },
+    ],
+  },
+  {
+    title: 'settings_group_data',
+    items: [
+      { id: 'sync', icon: 'list-loop' },
+      { id: 'backup', icon: 'sd-card' },
+    ],
+  },
+  {
+    title: 'settings_group_support',
+    items: [
+      { id: 'other', icon: 'eraser' },
+      { id: 'version', icon: 'available_updates' },
+    ],
+  },
+] as const satisfies ReadonlyArray<{
   title: `settings_group_${string}`
-  items: SettingScreenIds[]
+  items: ReadonlyArray<{ id: Exclude<SettingScreenIds, 'player' | 'sources' | 'download' | 'about' | 'appearance'>, icon: string }>
 }>
 
 export default function SettingDetails({ id }: { id: SettingScreenIds }) {

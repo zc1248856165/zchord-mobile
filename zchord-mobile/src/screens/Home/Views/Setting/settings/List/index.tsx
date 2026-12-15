@@ -1,3 +1,4 @@
+import { SettingsCard } from '../../components/SettingsCard'
 import { memo } from 'react'
 
 import Section from '../../components/Section'
@@ -13,9 +14,11 @@ export default memo(() => {
 
   return (
     <Section title={t('setting_list')}>
-      <IsClickPlayList />
-      <IsShowAlbumName />
-      <IsShowInterval />
+      <SettingsCard>
+        <IsClickPlayList />
+        <IsShowAlbumName />
+        <IsShowInterval />
+      </SettingsCard>
       <AddMusicLocationType />
     </Section>
   )

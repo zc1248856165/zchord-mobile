@@ -1,6 +1,8 @@
 import { TouchableOpacity, View } from 'react-native'
 import { Icon } from '@/components/common/Icon'
 import { useTheme } from '@/store/theme/hook'
+import ThemeGradient from '@/components/MobileDesign/ThemeGradient'
+import { getPalette } from '@/theme/themes/active'
 // import { useIsPlay } from '@/store/player/hook'
 import { playNext, playPrev, togglePlay } from '@/core/player/player'
 import { useIsPlay } from '@/store/player/hook'
@@ -35,12 +37,12 @@ const NextBtn = ({ size }: { size: number }) => {
 const TogglePlayBtn = ({ size }: { size: number }) => {
   const theme = useTheme()
   const isPlay = useIsPlay()
-  const branded = theme.id === 'zchord' || theme.id === 'zchord_dark'
-  const accent = branded ? { backgroundColor: theme.isDark ? '#41E4AA' : '#00875F', borderRadius: 100 } : {}
-  const ink = branded ? (theme.isDark ? '#0B1A2E' : '#FFFFFF') : theme['c-button-font']
+  const palette = getPalette(theme.id)
+  const accent = palette && { backgroundColor: palette.accent, borderRadius: size / 2 }
   return (
     <TouchableOpacity style={{ ...styles.cotrolBtn, width: size, height: size, ...accent }} activeOpacity={0.5} onPress={togglePlay}>
-      <Icon name={isPlay ? 'pause' : 'play'} color={ink} rawSize={size * 0.52} />
+      <ThemeGradient variant="button" radius={size / 2} />
+      <Icon name={isPlay ? 'pause' : 'play'} color={palette?.accentInk ?? theme['c-button-font']} rawSize={size * (palette ? 0.52 : 0.7)} />
     </TouchableOpacity>
   )
 }

@@ -19,11 +19,11 @@ export default memo(({ disabled, onPress, children }: ButtonProps) => {
 
 const styles = createStyle({
   button: {
-    paddingLeft: 10,
-    paddingRight: 10,
-    paddingTop: 5,
-    paddingBottom: 5,
-    borderRadius: 4,
-    marginRight: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    minHeight: 38,
+    borderRadius: 10,
+    marginVertical: 3,
+    marginRight: 8,
   },
 })

@@ -1,3 +1,4 @@
+import { SettingsCard } from '../../components/SettingsCard'
 import { memo } from 'react'
 
 import Section from '../../components/Section'
@@ -20,10 +21,12 @@ export default memo(() => {
 
   return (
     <Section title={t('setting_lyric_desktop')}>
-      <IsShowLyric />
-      <IsLockLyric />
-      <IsShowToggleAnima />
-      <IsSingleLine />
+      <SettingsCard>
+        <IsShowLyric />
+        <IsLockLyric />
+        <IsShowToggleAnima />
+        <IsSingleLine />
+      </SettingsCard>
       <Theme />
       <TextSize />
       <ViewWidth />

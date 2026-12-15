@@ -1,3 +1,4 @@
+import { SettingsCard } from '../../components/SettingsCard'
 import { memo } from 'react'
 
 // import Section from '../../components/Section'
@@ -12,10 +13,12 @@ export default memo(() => {
   return (
     <>
       <Theme />
-      <IsAutoTheme />
-      <IsHideBgDark />
-      <IsDynamicBg />
-      <IsFontShadow />
+      <SettingsCard>
+        <IsAutoTheme />
+        <IsHideBgDark />
+        <IsDynamicBg />
+        <IsFontShadow />
+      </SettingsCard>
     </>
   )
 })

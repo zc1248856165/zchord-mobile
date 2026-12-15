@@ -14,10 +14,11 @@ interface PickerProps {
   selection: readonly LX.OnlineSource[]
   multiple?: boolean
   manage?: boolean
+  renderTrigger?: (open: () => void) => React.ReactNode
   onApply?: (selection: LX.OnlineSource[]) => void
 }
 
-export default function SourcePicker({ available, selection, multiple = false, manage = false, onApply }: PickerProps) {
+export default function SourcePicker({ available, selection, multiple = false, manage = false, renderTrigger, onApply }: PickerProps) {
   const t = useI18n()
   const colors = useMobileColors()
   const raw = useSettingValue('common.sourcePreferences')
@@ -76,11 +77,11 @@ export default function SourcePicker({ available, selection, multiple = false, m
 
   return (
     <>
-      <Pressable accessibilityRole="button" accessibilityLabel={title}
+      {renderTrigger ? renderTrigger(open) : <Pressable accessibilityRole="button" accessibilityLabel={title}
         onPress={open} style={[styles.trigger, { backgroundColor: colors.selected }]}>
         <Icon name="slider" color={primary} size={15} />
         <Text style={styles.triggerText} size={13} numberOfLines={1} color={primary}>{summary}</Text>
-      </Pressable>
+      </Pressable>}
       <Modal animationType="slide" transparent visible={draft != null} onRequestClose={() => { setDraft(null) }}>
         <View style={styles.overlay}>
           <Pressable style={styles.scrim} accessibilityLabel={t('cancel')} onPress={() => { setDraft(null) }} />

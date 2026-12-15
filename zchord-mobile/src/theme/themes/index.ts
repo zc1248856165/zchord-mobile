@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 import { getUserTheme, saveUserTheme } from '@/utils/data'
 import themes from '@/theme/themes/themes'
+import { defaultTheme, resolveColors, type LocalTheme } from './active'
+import { themePreference } from './defaults'
 import settingState from '@/store/setting/state'
 import themeState from '@/store/theme/state'
 import { isUrl } from '@/utils'
@@ -41,81 +43,21 @@ export const removeTheme = async(id: string) => {
   await saveUserTheme(userThemes)
 }
 
-export type LocalTheme = typeof themes[number]
-type ColorsKey = keyof LX.Theme['config']['themeColors']
-type ExtInfoKey = keyof LX.Theme['config']['extInfo']
-const varColorRxp = /^var\((.+)\)$/
+export type { LocalTheme }
+
 export const buildActiveThemeColors = (theme: LX.Theme): LX.ActiveTheme => {
-  let bgImg: ImageSourcePropType | undefined
-  const extInfo = { ...theme.config.extInfo }
-  if (extInfo['bg-image'] && (!theme.isDark || !settingState.setting['theme.hideBgDark'])) {
-    const image = extInfo['bg-image']
-    if (theme.isCustom) {
-      bgImg = { uri: isUrl(image) || image.startsWith('file://') ? image : `file://${privateStorageDirectoryPath}/theme_images/${image}` }
-    } else {
-      bgImg = BG_IMAGES[(theme as LocalTheme).config.extInfo['bg-image'] as keyof typeof BG_IMAGES]
-    }
-  }
-
-  for (const [k, v] of Object.entries(extInfo) as Array<[ExtInfoKey, LX.Theme['config']['extInfo'][ExtInfoKey]]>) {
-    if (!v.startsWith('var(')) continue
-    extInfo[k] = theme.config.themeColors[v.replace(varColorRxp, '$1') as ColorsKey]
-  }
-
-  return {
-    id: theme.id,
-    name: theme.name,
-    isDark: theme.isDark,
-    ...theme.config.themeColors,
-    ...extInfo,
-    'c-font': theme.config.themeColors['c-850'],
-    'c-font-label': theme.config.themeColors['c-450'],
-    'c-primary-font': theme.config.themeColors['c-primary'],
-    'c-primary-font-hover': theme.config.themeColors['c-primary-alpha-300'],
-    'c-primary-font-active': theme.config.themeColors['c-primary-dark-100-alpha-200'],
-    'c-primary-background': theme.config.themeColors['c-primary-light-400-alpha-700'],
-    'c-primary-background-hover': theme.config.themeColors['c-primary-light-300-alpha-800'],
-    'c-primary-background-active': theme.config.themeColors['c-primary-light-100-alpha-800'],
-    'c-primary-input-background': theme.config.themeColors['c-primary-light-400-alpha-700'],
-    'c-button-font': theme.config.themeColors['c-primary-alpha-100'],
-    'c-button-font-selected': theme.config.themeColors['c-primary-dark-100-alpha-100'],
-    'c-button-background': theme.config.themeColors['c-primary-light-400-alpha-700'],
-    'c-button-background-selected': theme.config.themeColors['c-primary-alpha-600'],
-    'c-button-background-hover': theme.config.themeColors['c-primary-light-300-alpha-600'],
-    'c-button-background-active': theme.config.themeColors['c-primary-light-100-alpha-600'],
-    'c-list-header-border-bottom': theme.config.themeColors['c-primary-alpha-900'],
-    'c-content-background': theme.config.themeColors['c-primary-light-1000'],
-    'c-border-background': theme.config.themeColors['c-primary-light-100-alpha-700'],
-    'bg-image': bgImg,
-  } as const
+  const image = theme.config.extInfo['bg-image']
+  if (!image || (theme.isDark && settingState.setting['theme.hideBgDark'])) return resolveColors(theme)
+  const source = theme.isCustom
+    ? { uri: isUrl(image) || image.startsWith('file://') ? image : `file://${privateStorageDirectoryPath}/theme_images/${image}` }
+    : BG_IMAGES[image as keyof typeof BG_IMAGES]
+  return resolveColors(theme, source)
 }
 
-
-// const copyTheme = (theme: LX.Theme): LX.Theme => {
-//   return {
-//     ...theme,
-//     config: {
-//       ...theme.config,
-//       extInfo: { ...theme.config.extInfo },
-//       themeColors: { ...theme.config.themeColors },
-//     },
-//   }
-// }
-// type IDS = LocalTheme['id']
-export const getTheme = async() => {
-  const shouldUseDarkColors = themeState.shouldUseDarkColors
-  let themeId = settingState.setting['common.isAutoTheme']
-    ? settingState.setting[shouldUseDarkColors ? 'theme.darkId' : 'theme.lightId']
-    : settingState.setting['theme.id']
-  let theme: LocalTheme | LX.Theme | undefined = themes.find(theme => theme.id == themeId)
-  if (!theme) {
-    userThemes = await getUserTheme()
-    theme = userThemes.find(theme => theme.id == themeId)
-    if (!theme) {
-      themeId = settingState.setting['theme.id'] == 'auto' && shouldUseDarkColors ? 'zchord_dark' : 'zchord'
-      theme = themes.find(theme => theme.id == themeId) as LX.Theme
-    }
-  }
-
-  return theme
+export const getTheme = async(): Promise<LX.Theme> => {
+  const { id, fallback } = themePreference(settingState.setting, themeState.shouldUseDarkColors)
+  const builtin = themes.find(theme => theme.id === id)
+  if (builtin) return builtin
+  const { userThemes } = await getAllThemes()
+  return userThemes.find(theme => theme.id === id) ?? themes.find(theme => theme.id === fallback) ?? defaultTheme
 }

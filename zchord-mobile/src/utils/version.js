@@ -28,7 +28,7 @@ const request = async(url, retryNum = 0) => {
 }
 
 export const getVersionInfo = async() => {
-  const info = await request(downloadOrigin + '/version.json')
+  const info = await request(downloadOrigin + '/latest/download/version.json')
   if (!info || typeof info.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(info.version)) {
     throw new Error('Invalid ZChord version manifest')
   }
@@ -48,7 +48,7 @@ let apkSavePath
 
 export const downloadNewVersion = async(version, onDownload = noop) => {
   const abi = await getTargetAbi()
-  const url = `${downloadOrigin}/v${version}/${name}-v${version}-${abi}.apk`
+  const url = `${downloadOrigin}/download/v${version}/${name}-v${version}-${abi}.apk`
   let savePath = temporaryDirectoryPath + '/zchord-mobile.apk'
 
   if (downloadJobId) stopDownload(downloadJobId)

@@ -1,29 +1,45 @@
-# 知弦音乐 · ZChord Mobile
+<p align="center">
+  <img src="../zchord-mobile/doc/images/icon.png" width="88" alt="知弦音乐图标">
+</p>
 
-知弦音乐是一个基于 React Native 的移动端音乐播放器。项目从洛雪音乐移动版（LX Music Mobile）改造而来，沿用其播放、歌单和歌词等功能，在此基础上加入知弦的应用标识、蓝绿配色，以及对自有歌单和榜单接口的接入。 [上游源码](https://github.com/lyswhut/lx-music-mobile) · [上游说明](../zchord-mobile/UPSTREAM.md)
+<h1 align="center">知弦音乐 · ZChord Mobile</h1>
 
-## 主要功能
+<p align="center">
+  <a href="https://music.zchord.cn">官网</a> ·
+  <a href="https://github.com/zc1248856165/zchord-mobile/releases/latest">下载 Android 版</a> ·
+  <a href="../zchord-mobile/CHANGELOG.md">更新记录</a>
+</p>
 
-- 播放本地曲目，查看播放队列、播放详情和歌词。
-- 搜索曲目和歌单，浏览歌单与排行榜。
-- 管理收藏、自建歌单和下载记录。
+知弦音乐是一款基于 React Native 的移动端音乐播放器，支持搜索歌曲、浏览歌单和排行榜、播放本地音乐、查看歌词，以及管理收藏和下载。
 
-## 界面预览
+**[v1.10.0 · 知弦绿意](https://github.com/zc1248856165/zchord-mobile/releases/tag/v1.10.0)**　2026-12-16
 
-以下为已有的移动端改版设计稿。曲目、榜单及下载进度为界面示例，实际界面以运行版本为准。
+新安装默认使用「知弦绿意」。深绿色背景衬托专辑封面，播放键和进度条沿用知弦图标的蓝绿渐变。点按底部播放栏的空白处就能打开播放页。
 
-### 主要页面
+![知弦绿意原型中的歌单推荐、正在播放和我的列表](images/mobile-overview.png)
 
-搜索结果、歌单、排行榜、我的列表、歌曲多选和下载管理。
+## 歌单与多选
 
-![六个移动端主要页面的深色设计稿](images/mobile-overview.png)
+打开歌单后，可以逐首勾选，或用区间选择连续选中多首歌曲，再批量下载、添加到歌单或收藏。
 
-### 交互细节
+![知弦绿意原型中的歌单详情、区间与逐首选择、下载管理](images/mobile-interactions.png)
 
-歌曲操作菜单、音源筛选和下载音质选择。
+以上两组为「知弦绿意」交互原型截图，使用示例曲目和下载进度。
 
-![歌曲操作、音源筛选和下载音质选择的弹层设计稿](images/mobile-interactions.png)
+## 主题与设置
 
-## 本地开发
+在「设置 → 外观与界面」预览 19 款内置主题。常用的音乐设置放在首页，其余 9 项收进「更多设置」。下面是 Android 实机上的设置首页、更多设置和播放设置。
 
-源码位于 `zchord-mobile/`。Android 调试需要 Node.js 18 或以上版本、JDK 17 和 Android SDK。仓库包含 iOS 工程，构建和运行仍待验证。 [开发说明](../zchord-mobile/README.md) · [Apache 2.0 许可证](../zchord-mobile/LICENSE)
+![知弦绿意的设置首页、更多设置和播放设置实机画面](images/mobile-settings.png)
+
+## 下载安装
+
+前往 [GitHub Releases](https://github.com/zc1248856165/zchord-mobile/releases/latest) 下载 APK。多数新款安卓手机可以选择 `arm64-v8a`，不确定设备架构时选 `universal` 通用包。下载页提供 SHA-256 校验文件。
+
+## 项目来源与开发
+
+知弦基于 [LX Music Mobile](https://github.com/lyswhut/lx-music-mobile) 开发，沿用其播放、歌单与歌词功能，重新设计了应用图标、主题、播放器和设置界面，并接入知弦的歌单和榜单接口。
+
+源码位于 [zchord-mobile](../zchord-mobile/)。Android 开发需要 Node.js 18 或更高版本、JDK 17 和 Android SDK。仓库包含 iOS 工程，目前仅发布 Android 安装包。
+
+[开发说明](../zchord-mobile/README.md) · [上游说明](../zchord-mobile/UPSTREAM.md) · [Apache 2.0 许可证](../zchord-mobile/LICENSE)

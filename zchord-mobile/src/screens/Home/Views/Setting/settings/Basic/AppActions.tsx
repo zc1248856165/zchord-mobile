@@ -30,5 +30,5 @@ export default function AppActions() {
 }
 
 const styles = createStyle({
-  actions: { flexDirection: 'row', paddingLeft: 25, paddingVertical: 8 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 14, paddingVertical: 6 },
 })

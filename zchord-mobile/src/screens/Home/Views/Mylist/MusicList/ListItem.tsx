@@ -8,7 +8,7 @@ import { useI18n } from '@/lang'
 
 export const ITEM_HEIGHT = scaleSizeH(LIST_ITEM_HEIGHT)
 
-export default memo(({ item, index, activeIndex, onPress, onShowMenu, selecting, checked, rowInfo, isShowAlbumName, isShowInterval }: {
+export default memo(({ item, index, activeIndex, onPress, onShowMenu, selecting, checked, rowInfo, showSource, isShowAlbumName, isShowInterval }: {
   item: LX.Music.MusicInfo
   index: number
   activeIndex: number
@@ -17,6 +17,7 @@ export default memo(({ item, index, activeIndex, onPress, onShowMenu, selecting,
   selecting: boolean
   checked: boolean
   rowInfo: RowInfo
+  showSource: boolean
   isShowAlbumName: boolean
   isShowInterval: boolean
 }) => {
@@ -24,7 +25,7 @@ export default memo(({ item, index, activeIndex, onPress, onShowMenu, selecting,
   const supported = useAssertApiSupport(item.source)
   const source = item.source === 'catalog' ? item.meta.catalogName ?? t('source_catalog_published') : item.source.toUpperCase()
   return <TrackRow track={item} width={rowInfo.rowWidth} height={ITEM_HEIGHT}
-    detail={[item.singer, isShowAlbumName && item.meta.albumName, source].filter(Boolean).join(' · ')}
+    detail={[item.singer, isShowAlbumName && item.meta.albumName, showSource && source].filter(Boolean).join(' · ')}
     interval={isShowInterval ? item.interval : null} selecting={selecting} checked={checked} active={activeIndex === index}
     dimmed={!supported} onPress={() => { onPress(item, index) }}
     onMore={() => { if (global.lx.homePagerIdle) onShowMenu(item, index) }} />

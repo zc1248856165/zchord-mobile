@@ -1,6 +1,8 @@
+import { DEFAULT_THEME_ID, LIGHT_THEME_ID } from '@/theme/themes/defaults'
+
 const defaultSetting: LX.AppSetting = {
   version: '2.2',
-  'common.isAutoTheme': true,
+  'common.isAutoTheme': false,
   'common.langId': null,
   'common.apiSource': '',
   'common.sourceNameType': 'alias',
@@ -65,7 +67,7 @@ const defaultSetting: LX.AppSetting = {
 
   'list.isClickPlayList': false,
   'list.isShowSource': true,
-  'list.isShowAlbumName': false,
+  'list.isShowAlbumName': true,
   'list.isShowInterval': true,
   'list.isSaveScrollLocation': true,
   'list.addMusicLocationType': 'top',
@@ -77,10 +79,9 @@ const defaultSetting: LX.AppSetting = {
 
   'sync.enable': false,
 
-  // 'theme.id': 'blue_plus',
-  'theme.id': 'zchord',
-  'theme.lightId': 'zchord',
-  'theme.darkId': 'zchord_dark',
+  'theme.id': DEFAULT_THEME_ID,
+  'theme.lightId': LIGHT_THEME_ID,
+  'theme.darkId': DEFAULT_THEME_ID,
   'theme.hideBgDark': false,
   'theme.dynamicBg': false,
   'theme.fontShadow': false,

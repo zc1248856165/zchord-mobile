@@ -2,6 +2,7 @@ import { Platform, ToastAndroid, BackHandler, Linking, Dimensions, Alert, Appear
 // import ExtraDimensions from 'react-native-extra-dimensions-android'
 import Clipboard from '@react-native-clipboard/clipboard'
 import { storageDataPrefix } from '@/config/constant'
+import { websiteOrigin } from '@/config/zchord'
 import { gzipFile, readFile, temporaryDirectoryPath, unGzipFile, unlink, writeFile } from '@/utils/fs'
 import { getSystemLocales, isIgnoringBatteryOptimization, isNotificationsEnabled, requestNotificationPermission, requestIgnoreBatteryOptimization, shareText } from '@/utils/nativeModules/utils'
 import musicSdk from '@/utils/musicSdk'
@@ -561,7 +562,7 @@ export const cheatTip = async() => {
 
   return tipDialog({
     title: '谨防被骗提示',
-    message: '请从知弦音乐官网 https://zichord.cn 进入应用下载页。安装或升级时，请核对应用来源与签名。',
+    message: `请从知弦音乐官网 ${websiteOrigin} 进入应用下载页。安装或升级时，请核对应用来源与签名。`,
     btnText: '我知道了 (Close)',
     bgClose: true,
   }).then(() => {

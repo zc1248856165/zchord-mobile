@@ -18,7 +18,7 @@ export default function Header() {
     <>
       <StatusBar />
       <View style={{ paddingTop: statusBarHeight }}>
-        {id !== 'nav_love' && (
+        {id !== 'nav_love' && id !== 'nav_setting' && (
           <View style={[styles.row, { height: scaleSizeH(HEADER_HEIGHT + 8) }]}>
             <Text style={styles.title} size={25} color={colors.text}>{t(id)}</Text>
           </View>

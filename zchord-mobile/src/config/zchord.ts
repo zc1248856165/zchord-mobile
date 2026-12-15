@@ -1,4 +1,5 @@
-export const websiteOrigin = 'https://zichord.cn'
-export const docsOrigin = 'https://docs.zichord.cn'
-export const downloadOrigin = 'https://download.zichord.cn'
+const repository = 'https://github.com/zc1248856165/zchord-mobile'
+export const websiteOrigin = 'https://music.zchord.cn'
+export const docsOrigin = repository + '#readme'
+export const downloadOrigin = repository + '/releases'
 export const apiOrigin: string = 'https://api.zichord.cn'

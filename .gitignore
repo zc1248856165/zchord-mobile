@@ -1,2 +1,24 @@
-/.upstream/
+# Only the mobile project and its public GitHub page belong in this repository.
+/*
+!/.gitignore
+!/.github/
+!/zchord-mobile/
+
 .DS_Store
+
+# Local credentials and release artifacts
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.pass
+*.apk
+*.aab
+*.idsig
+keystore.properties
+local.properties

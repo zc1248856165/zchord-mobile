@@ -187,11 +187,11 @@ const styles = createStyle({
     marginTop: 5,
   },
   textAddr: {
-    marginLeft: 25,
+    marginHorizontal: 14,
     marginTop: 5,
   },
   text: {
-    marginLeft: 25,
+    marginHorizontal: 14,
   },
   inputContent: {
     marginTop: 8,

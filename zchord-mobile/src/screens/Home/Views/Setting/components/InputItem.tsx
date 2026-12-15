@@ -78,8 +78,8 @@ export default memo(({ value, label, onChanged, ...props }: InputItemProps) => {
 
 const styles = StyleSheet.create({
   container: {
-    paddingLeft: 25,
-    marginBottom: 15,
+    padding: 14,
+    gap: 8,
   },
   label: {
     marginBottom: 2,
@@ -88,9 +88,11 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.2)',
     flexGrow: 1,
     flexShrink: 1,
-    borderRadius: 4,
+    borderRadius: 9,
+    paddingHorizontal: 12,
+    minHeight: 44,
     // paddingTop: 3,
     // paddingBottom: 3,
-    maxWidth: 300,
+
   },
 })

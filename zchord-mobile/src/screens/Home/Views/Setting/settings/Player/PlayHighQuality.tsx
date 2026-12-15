@@ -1,26 +1,24 @@
-import { View, StyleSheet } from 'react-native'
-import SubTitle from '../../components/SubTitle'
-import CheckBox from '@/components/common/CheckBox'
-import Text from '@/components/common/Text'
+import { useState } from 'react'
+import TrackActionSheet from '@/components/TrackSelection/ActionSheet'
 import { qualityLabel, qualityOrder } from '@/core/downloadQuality'
 import { updateSetting } from '@/core/common'
 import { useSettingValue } from '@/store/setting/hook'
-import { useTheme } from '@/store/theme/hook'
 import { useI18n } from '@/lang'
+import { SettingsRow } from '../../components/SettingsCard'
 
 export default function PlayHighQuality() {
   const t = useI18n()
-  const theme = useTheme()
   const selected = useSettingValue('player.playQuality')
-  return <SubTitle title={t('setting_play_play_quality')}>
-    <View style={styles.list}>
-      {qualityOrder.map(quality => <CheckBox key={quality} marginRight={8} check={selected === quality}
-        label={qualityLabel(quality, t)} onChange={() => { updateSetting({ 'player.playQuality': quality }) }} need />)}
-    </View>
-    <Text size={12} color={theme['c-font-label']}>{t('setting_play_quality_scope')}</Text>
-  </SubTitle>
+  const [visible, setVisible] = useState(false)
+  const title = t('setting_play_play_quality')
+  return <>
+    <SettingsRow icon="slider" label={title} value={qualityLabel(selected, t)}
+      hint={t('setting_play_quality_scope')} onPress={() => { setVisible(true) }} />
+    {visible && <TrackActionSheet visible title={title} onClose={() => { setVisible(false) }}
+      menus={qualityOrder.map(quality => ({ action: quality, label: qualityLabel(quality, t) }))}
+      onPress={({ action }) => {
+        const next = qualityOrder.find(quality => quality === action)
+        if (next) updateSetting({ 'player.playQuality': next })
+      }} />}
+  </>
 }
-
-const styles = StyleSheet.create({
-  list: { flexDirection: 'row', flexWrap: 'wrap' },
-})

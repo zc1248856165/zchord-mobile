@@ -3,6 +3,7 @@ import { View, PanResponder } from 'react-native'
 import { useDrag } from '@/utils/hooks'
 import { createStyle } from '@/utils/tools'
 import { useTheme } from '@/store/theme/hook'
+import ThemeGradient from '@/components/MobileDesign/ThemeGradient'
 // import { scaleSizeW } from '@/utils/pixelRatio'
 // import { AppColors } from '@/theme'
 
@@ -89,7 +90,9 @@ export const ProgressPlain = ({ progress, duration, buffered, paddingTop, tint }
       <View style={{ flex: 1 }}>
         <DefaultBar />
         <BufferedBar progress={buffered} />
-        <View style={{ ...styles.progressBar, backgroundColor: tint ?? theme['c-primary-alpha-900'], width: progressStr, position: 'absolute', left: 0, top: 0 }} />
+        <View style={{ ...styles.progressBar, backgroundColor: tint ?? theme['c-primary-alpha-900'], width: progressStr, position: 'absolute', left: 0, top: 0 }}>
+          <ThemeGradient variant="progress" radius={3} />
+        </View>
       </View>
       <View style={styles.pressBar} />
     </View>
@@ -128,10 +131,14 @@ const Progress = ({ progress, duration, buffered, paddingTop, tint }: {
             ? (
                 <>
                   <View style={{ ...styles.progressBar, backgroundColor: theme['c-primary-light-200-alpha-900'], width: progressStr, position: 'absolute', left: 0, top: 0 }} />
-                  <View style={{ ...styles.progressBar, backgroundColor: theme['c-primary-light-100-alpha-800'], width: `${dragProgress * 100}%`, position: 'absolute', left: 0, top: 0 }} />
+                  <View style={{ ...styles.progressBar, backgroundColor: theme['c-primary-light-100-alpha-800'], width: `${dragProgress * 100}%`, position: 'absolute', left: 0, top: 0 }}>
+                    <ThemeGradient variant="progress" radius={3} />
+                  </View>
                 </>
               ) : (
-                <View style={{ ...styles.progressBar, backgroundColor: tint ?? theme['c-primary-alpha-900'], width: progressStr, position: 'absolute', left: 0, top: 0 }} />
+                <View style={{ ...styles.progressBar, backgroundColor: tint ?? theme['c-primary-alpha-900'], width: progressStr, position: 'absolute', left: 0, top: 0 }}>
+                  <ThemeGradient variant="progress" radius={3} />
+                </View>
               )
         }
       </View>

@@ -1,3 +1,4 @@
+import { SettingsCard } from '../../components/SettingsCard'
 import { memo } from 'react'
 
 import IsStartupAutoPlay from '../Basic/IsStartupAutoPlay'
@@ -31,24 +32,27 @@ export default memo(() => {
 
   return (
     <Section title={t('setting_player')}>
-      <IsStartupAutoPlay />
-      <IsStartupPushPlayDetailScreen />
-      <IsAllowProgressBarSeek />
-      <IsSavePlayTime />
-      <IsAutoCleanPlayedList />
-      <IsHandleAudioFocus />
-      <IsEnableAudioOffload />
-      <IsShowNotificationImage />
-      <MaxCache />
-      <Text size={12} color={theme['c-font-label']} style={{ paddingHorizontal: 25, marginBottom: 12 }}>
-        {t('setting_play_engine_restart_hint')}
-      </Text>
-      <PlayHighQuality />
-      <CheckBoxItem check={preferLocal} label={t('setting_play_prefer_local')}
-        onChange={value => { updateSetting({ 'player.preferLocalFile': value }) }} />
-      <Text size={12} color={theme['c-font-label']} style={{ paddingHorizontal: 25, marginTop: 6 }}>
-        {t('setting_play_prefer_local_hint')}
-      </Text>
+      <SettingsCard>
+        <CheckBoxItem check={preferLocal} label={t('setting_play_prefer_local')} hint={t('setting_play_prefer_local_hint')}
+          onChange={value => { updateSetting({ 'player.preferLocalFile': value }) }} />
+        <PlayHighQuality />
+      </SettingsCard>
+      <Text size={16} style={{ fontWeight: '700' }}>{t('settings_play_behavior')}</Text>
+      <SettingsCard>
+        <IsStartupAutoPlay />
+        <IsStartupPushPlayDetailScreen />
+        <IsAllowProgressBarSeek />
+        <IsSavePlayTime />
+        <IsAutoCleanPlayedList />
+        <IsShowNotificationImage />
+      </SettingsCard>
+      <Text size={16} style={{ fontWeight: '700' }}>{t('settings_audio_engine')}</Text>
+      <SettingsCard>
+        <IsHandleAudioFocus />
+        <IsEnableAudioOffload />
+        <MaxCache />
+      </SettingsCard>
+      <Text size={12} color={theme['c-font-label']}>{t('setting_play_engine_restart_hint')}</Text>
     </Section>
   )
 })
@@ -56,10 +60,14 @@ export default memo(() => {
 export function LyricsSettings() {
   const t = useI18n()
   return <Section title={t('setting_lyrics')}>
-    <IsShowLyricTranslation />
-    <IsShowLyricRoma />
-    <IsS2T />
-    <IsShowBluetoothLyric />
-    <IsShowBluetoothFullLyric />
+    <SettingsCard>
+      <IsShowLyricTranslation />
+      <IsShowLyricRoma />
+      <IsS2T />
+    </SettingsCard>
+    <SettingsCard>
+      <IsShowBluetoothLyric />
+      <IsShowBluetoothFullLyric />
+    </SettingsCard>
   </Section>
 }

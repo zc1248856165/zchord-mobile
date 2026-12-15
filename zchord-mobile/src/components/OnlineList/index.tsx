@@ -43,7 +43,7 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
   const listMenuRef = useRef<ListMenuType>(null)
   const [selecting, setSelecting] = useState(false)
   const [mode, setMode] = useState<SelectMode>('single')
-  const [selection, setSelection] = useState({ count: 0, all: false })
+  const [selection, setSelection] = useState({ count: 0, total: 0 })
   const [hasRows, setHasRows] = useState(false)
 
   const exitSelection = () => {
@@ -92,7 +92,7 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
   return (
     <View style={styles.container}>
       {selecting
-        ? <MultipleModeBar count={selection.count} all={selection.all} mode={mode}
+        ? <MultipleModeBar count={selection.count} total={selection.total} mode={mode}
             onSwitchMode={setMode} onSelectAll={all => listRef.current?.selectAll(all)} onCancel={exitSelection} />
         : hasRows && <View style={styles.header}>
             <View style={styles.headerLabel}><SectionLabel title={t(selectionPage === 'nav_search' ? 'mobile_search_results'

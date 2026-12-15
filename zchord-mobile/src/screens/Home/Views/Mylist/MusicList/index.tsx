@@ -34,7 +34,7 @@ export default ({ listId, name, jumpRequest, onBack }: {
   const { chooseDownload, qualityDialog } = useDownloadChoice()
   const summary = usePlaylistSummary(listId)
   const [selecting, setSelecting] = useState(false)
-  const [selection, setSelection] = useState({ count: 0, all: false })
+  const [selection, setSelection] = useState({ count: 0, total: 0 })
   const [selectMode, setSelectMode] = useState<SelectMode>('single')
   const [searching, setSearching] = useState(false)
   const listMusicSearchRef = useRef<ListMusicSearchType>(null)
@@ -141,15 +141,21 @@ export default ({ listId, name, jumpRequest, onBack }: {
         {selecting && !searching
           ? <MultipleModeBar
               count={selection.count}
-              all={selection.all}
+              total={selection.total}
               mode={selectMode}
               onSwitchMode={setSelectMode}
               onSelectAll={isAll => listRef.current?.selectAll(isAll)}
               onCancel={exitSelection}
+              options={{
+                onMove: () => { withSelection(handleMoveMusic) },
+                onPlayLater: () => { withSelection(info => { handlePlayLater(info.listId, info.musicInfo, info.selectedList, exitSelection) }) },
+                onReorder: () => { withSelection(info => musicPositionModalRef.current?.show(info)) },
+              }}
             />
           : <ActiveList
               listId={listId}
               name={name}
+              cover={summary?.cover}
               count={summary?.count}
               visible={!searching}
               onBack={onBack}
@@ -186,9 +192,6 @@ export default ({ listId, name, jumpRequest, onBack }: {
         onCollect={listId === LIST_IDS.LOVE ? undefined : () => {
           withSelection(info => { void collectTracks(info.selectedList).then(ok => { if (ok) exitSelection() }) })
         }}
-        onMove={() => { withSelection(handleMoveMusic) }}
-        onPlayLater={() => { withSelection(info => { handlePlayLater(info.listId, info.musicInfo, info.selectedList, exitSelection) }) }}
-        onReorder={() => { withSelection(info => musicPositionModalRef.current?.show(info)) }}
         onRemove={() => { withSelection(info => { handleRemove(info.listId, info.musicInfo, info.selectedList, exitSelection) }) }}
       />}
       <ListMusicAdd ref={listMusicAddRef} />

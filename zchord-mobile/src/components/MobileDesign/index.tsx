@@ -1,44 +1,15 @@
 import { StyleSheet, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native'
 import { useTheme } from '@/store/theme/hook'
+import { getPalette } from '@/theme/themes/active'
 import { Icon } from '@/components/common/Icon'
 import Image from '@/components/common/Image'
 import Text from '@/components/common/Text'
-
-const dark = {
-  background: '#0E1522',
-  panel: '#172235',
-  elevated: '#202E45',
-  line: '#273447',
-  text: '#F2F6FC',
-  muted: '#9DAEC2',
-  weak: '#8496AB',
-  blue: '#94B8FF',
-  selected: '#253A57',
-  accent: '#83EFC4',
-  accentInk: '#062E27',
-  positive: '#83EFC4',
-  danger: '#FFADB9',
-}
-const light = {
-  background: '#F6F8FB',
-  panel: '#FFFFFF',
-  elevated: '#EDF2F8',
-  line: '#DCE4EF',
-  text: '#17263B',
-  muted: '#4D6077',
-  weak: '#637891',
-  blue: '#235CAF',
-  selected: '#E2EDFE',
-  accent: '#A0EBCF',
-  accentInk: '#07362B',
-  positive: '#087359',
-  danger: '#A72A49',
-}
+import ThemeGradient from './ThemeGradient'
 
 export function useMobileColors() {
   const theme = useTheme()
-  if (theme.id === 'zchord_dark') return dark
-  if (theme.id === 'zchord') return light
+  const palette = getPalette(theme.id)
+  if (palette) return palette
   return {
     background: theme['c-main-background'],
     panel: theme['c-content-background'],
@@ -52,7 +23,8 @@ export function useMobileColors() {
     accent: theme['c-primary'],
     accentInk: theme.isDark ? '#101A29' : '#FFFFFF',
     positive: theme['c-primary-font'],
-    danger: theme.isDark ? dark.danger : light.danger,
+    info: theme['c-primary-font'],
+    danger: theme.isDark ? '#FFADB9' : '#A72A49',
   }
 }
 
@@ -65,17 +37,22 @@ export function MobileButton({ label, icon, onPress, tone = 'neutral', selected,
   disabled?: boolean
 }) {
   const colors = useMobileColors()
-  const backgroundColor = tone === 'primary' ? colors.accent : tone === 'filter' || selected ? colors.selected
+  const gradient = tone === 'primary' && 'accentEnd' in colors
+  const backgroundColor = gradient ? 'transparent' : tone === 'primary' ? colors.accent : tone === 'filter' || selected ? colors.selected
     : tone === 'plain' ? 'transparent' : colors.panel
   const color = tone === 'primary' ? colors.accentInk : tone !== 'neutral' || selected ? colors.blue : colors.text
   return <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected, disabled }} disabled={disabled}
     onPress={onPress} activeOpacity={0.72} style={[styles.button, {
       backgroundColor,
-      borderColor: tone === 'neutral' && !selected ? colors.line : 'transparent',
+      borderColor: colors.line,
+      borderWidth: tone === 'neutral' && !selected ? StyleSheet.hairlineWidth : 0,
       opacity: disabled ? 0.45 : 1,
     }]}>
-    {icon && <Icon name={icon} size={14} color={color} />}
-    <Text size={12} style={styles.strong} numberOfLines={1} color={color}>{label}</Text>
+    {gradient && <ThemeGradient variant="button" radius={0} />}
+    <View style={styles.buttonContent}>
+      {icon && <Icon name={icon} size={14} color={color} />}
+      <Text size={12} style={styles.strong} numberOfLines={1} color={color}>{label}</Text>
+    </View>
   </TouchableOpacity>
 }
 
@@ -102,15 +79,17 @@ export function SectionLabel({ title }: { title: string }) {
 const styles = StyleSheet.create({
   strong: { fontWeight: '700' },
   button: {
+    overflow: 'hidden',
+    borderRadius: 10,
+    flexShrink: 1,
+  },
+  buttonContent: {
     minHeight: 38,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
     gap: 6,
     paddingHorizontal: 11,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: 10,
-    flexShrink: 1,
   },
   art: { overflow: 'hidden', borderRadius: 9, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
 })

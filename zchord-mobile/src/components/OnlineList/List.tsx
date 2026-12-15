@@ -4,7 +4,7 @@ import { FlatList, type FlatListProps, RefreshControl, View } from 'react-native
 // import { useMusicList } from '@/store/list/hook'
 import ListItem, { ITEM_HEIGHT } from './ListItem'
 import { createStyle, getRowInfo, type RowInfoType } from '@/utils/tools'
-import type { SelectMode } from '@/components/TrackSelection'
+import type { SelectMode, SelectionCount } from '@/components/TrackSelection'
 import { useTheme } from '@/store/theme/hook'
 import settingState from '@/store/setting/state'
 import { useI18n } from '@/lang'
@@ -22,7 +22,7 @@ export interface ListProps {
   onShowMenu: (musicInfo: LX.Music.MusicInfoOnline, index: number) => void
   selecting: boolean
   selectMode: SelectMode
-  onSelectionChange: (selection: { count: number, all: boolean }) => void
+  onSelectionChange: (selection: SelectionCount) => void
   onRefresh: () => void
   onLoadMore: () => void
   onPlayList?: (index: number) => void
@@ -74,7 +74,7 @@ const List = forwardRef<ListType, ListProps>(({
   const updateSelection = (next: LX.Music.MusicInfoOnline[], total: number) => {
     selectedListRef.current = next
     setSelectedList(next)
-    onSelectionChange({ count: next.length, all: total > 0 && next.length === total })
+    onSelectionChange({ count: next.length, total })
   }
 
   useImperativeHandle(ref, () => ({

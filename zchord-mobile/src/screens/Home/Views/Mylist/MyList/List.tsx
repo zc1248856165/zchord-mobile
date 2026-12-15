@@ -100,7 +100,7 @@ export default function LibraryList({ lists, onOpen, onCreate, onShowMenu, onDow
       <View style={styles.shortcuts}>
         {builtIn[1] && <PlaylistShortcut item={builtIn[1]} index={1} onOpen={onOpen} onShowMenu={onShowMenu} />}
         <TouchableOpacity accessibilityRole="button" style={[styles.shortcut, { backgroundColor: colors.panel, borderColor: colors.line }]} onPress={onDownloads}>
-          <Icon name="download-2" color={colors.positive} size={19} />
+          <Icon name="download-2" color={colors.info} size={19} />
           <Text numberOfLines={1} size={12}>{t('download_manager')}</Text>
           <Text size={10} color={colors.muted}>{t('mobile_download_file_count', { count: downloadCount })}</Text>
         </TouchableOpacity>

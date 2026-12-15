@@ -33,7 +33,7 @@ export default function PlaybackBadges({ compact = false }: { compact?: boolean 
         <Text numberOfLines={1} size={compact ? 10 : 12} color={colors.blue} style={[styles.text, compact && compactText]}>{channel}</Text>
       </View>
       <View style={[styles.badge, { backgroundColor: colors.elevated }]}>
-        <Text numberOfLines={1} size={compact ? 10 : 12} color={colors.positive} style={[styles.text, compact && compactText]}>{qualityText}</Text>
+        <Text numberOfLines={1} size={compact ? 10 : 12} color={colors.info} style={[styles.text, compact && compactText]}>{qualityText}</Text>
       </View>
     </View>
   )

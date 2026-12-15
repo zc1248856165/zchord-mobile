@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { ScrollView, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, TouchableOpacity, View } from 'react-native'
 import { useNavActiveId, useStatusbarHeight } from '@/store/common/hook'
 import { useTheme } from '@/store/theme/hook'
 import { Icon } from '@/components/common/Icon'
@@ -31,9 +31,9 @@ const styles = createStyle({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  headerText: {
-    textAlign: 'center',
-    marginLeft: 16,
+  logo: {
+    width: 28,
+    height: 28,
   },
   menus: {
     flex: 1,
@@ -64,13 +64,11 @@ const styles = createStyle({
 })
 
 const Header = () => {
-  const theme = useTheme()
   const statusBarHeight = useStatusbarHeight()
   return (
     <View style={{ paddingTop: statusBarHeight }}>
       <View style={styles.header}>
-        <Icon name="logo" color={theme['c-primary-dark-100-alpha-300']} size={22} />
-        {/* <Text style={styles.headerText} size={16} color={theme['c-primary-dark-100-alpha-300']}>LX Music</Text> */}
+        <Image source={require('@/resources/images/zchord.png')} style={styles.logo} />
       </View>
     </View>
   )

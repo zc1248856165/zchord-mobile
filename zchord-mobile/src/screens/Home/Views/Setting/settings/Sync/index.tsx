@@ -1,3 +1,4 @@
+import { SettingsCard } from '../../components/SettingsCard'
 import { memo, useState } from 'react'
 
 import Section from '../../components/Section'
@@ -13,8 +14,10 @@ export default memo(() => {
 
   return (
     <Section title={t('setting_sync')}>
-      <IsEnable host={host} setHost={setHost} />
-      <History setHost={setHost} />
+      <SettingsCard>
+        <IsEnable host={host} setHost={setHost} />
+        <History setHost={setHost} />
+      </SettingsCard>
     </Section>
   )
 })

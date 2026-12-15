@@ -1,7 +1,7 @@
 {
   "name": "zchord-mobile",
-  "version": "1.9.4",
-  "versionCode": 81,
+  "version": "1.10.0",
+  "versionCode": 82,
   "private": true,
   "scripts": {
     "postinstall": "node dependencies-patch.js",
@@ -36,7 +36,12 @@
     "email": "lyswhut@qq.com"
   },
   "license": "Apache-2.0",
-  "homepage": "https://zichord.cn",
+  "homepage": "https://music.zchord.cn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zc1248856165/zchord-mobile.git",
+    "directory": "zchord-mobile"
+  },
   "dependencies": {
     "@craftzdog/react-native-buffer": "^6.1.2",
     "@react-native-async-storage/async-storage": "~2.1.2",

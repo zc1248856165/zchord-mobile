@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, TextInput, View } from 'react-native'
-import { Icon } from '@/components/common/Icon'
+import { SettingsCard, SettingsRow } from '../../components/SettingsCard'
 import Text from '@/components/common/Text'
 import TrackActionSheet from '@/components/TrackSelection/ActionSheet'
 import { updateSetting } from '@/core/common'
@@ -48,59 +48,47 @@ export default function DownloadSettings({ hideManager = false }: { hideManager?
     }).finally(() => { setPicking(false) })
   }
 
-  return <Section title={t('setting_download')}>
-    <Pressable style={styles.settingRow} accessibilityRole="button" onPress={() => { setChooser('quality') }}>
-      <Text style={styles.fill}>{t('download_preferred_quality')}</Text>
-      <Text color={primary}>{qualityText(preferred)}</Text>
-      <Icon name="chevron-right" color={muted} size={13} />
-    </Pressable>
-    <Text size={12} color={muted} style={styles.preferenceHint}>{t('download_quality_fallback_hint')}</Text>
-    <Pressable style={styles.settingRow} accessibilityRole="button" disabled={picking} onPress={chooseFolder}>
-      <Text style={styles.fill}>{t('download_directory')}</Text>
-      <Text color={primary}>{t(directory ? 'download_directory_change' : 'download_directory_choose')}</Text>
-      <Icon name="chevron-right" color={muted} size={13} />
-    </Pressable>
-    <Text selectable size={12} color={muted} style={styles.preferenceHint}>
-      {directory ? downloadFileLocation(directory, '').directory : t('download_directory_ask')}
-    </Text>
-    {directory ? <Pressable style={styles.action} accessibilityRole="button" disabled={picking}
-      onPress={() => { updateSetting({ 'download.directory': '' }) }}>
-      <Text color={primary}>{t('download_directory_ask')}</Text>
-    </Pressable> : null}
-    <Pressable style={styles.settingRow} accessibilityRole="button" onPress={() => { setChooser('filename') }}>
-      <Text style={styles.fill}>{t('download_filename_format')}</Text>
-      <Text color={primary}>{nameText(format)}</Text>
-      <Icon name="chevron-right" color={muted} size={13} />
-    </Pressable>
-    <Text size={12} color={muted} style={styles.preferenceHint}>{t('download_filename_preview', {
-      name: formatDownloadName(custom ?? format, t('download_example_title'), t('download_example_artist'), t('download_example_album')) + '.flac',
-    })}</Text>
-    {custom != null && <View style={styles.custom}>
-      <Text size={12} color={muted}>{t('download_filename_tokens')}</Text>
-      <TextInput value={custom} onChangeText={setCustom} maxLength={100}
-        autoCapitalize="none" autoCorrect={false} accessibilityLabel={t('download_name_custom')}
-        style={[styles.input, { borderColor: theme['c-border-background'], color: theme['c-font'] }]} />
-      <View style={styles.controls}>
-        <Pressable style={styles.action} accessibilityRole="button" onPress={() => { setCustom(null) }}>
-          <Text color={muted}>{t('cancel')}</Text>
-        </Pressable>
-        <Pressable style={styles.action} accessibilityRole="button" onPress={() => {
-          const next = custom.trim()
-          if (!isDownloadNameTemplate(next)) {
-            toast(t('download_filename_invalid'))
-            return
-          }
-          updateSetting({ 'download.filenameTemplate': next })
-          setCustom(null)
-        }}>
-          <Text color={primary}>{t('download_filename_save')}</Text>
-        </Pressable>
-      </View>
-    </View>}
-    {!hideManager && <Pressable style={styles.settingRow} accessibilityRole="button" onPress={() => { setVisible(true) }}>
-      <Text style={styles.fill} color={primary}>{t('download_manager')}</Text>
-      <Icon name="chevron-right" color={muted} size={13} />
-    </Pressable>}
+  return <Section title={t('mobile_download_settings')}>
+    <SettingsCard>
+      <SettingsRow icon="slider" label={t('download_preferred_quality')} value={qualityText(preferred)}
+        hint={t('download_quality_fallback_hint')} onPress={() => { setChooser('quality') }} />
+      <SettingsRow divider icon="folder" label={t('download_directory')} disabled={picking}
+        value={t(directory ? 'download_directory_change' : 'download_directory_choose')} onPress={chooseFolder} />
+      <Text selectable size={12} color={muted} style={styles.preferenceHint}>
+        {directory ? downloadFileLocation(directory, '').directory : t('download_directory_ask')}
+      </Text>
+      {!!directory && <Pressable style={[styles.action, styles.ask]} accessibilityRole="button" disabled={picking}
+        onPress={() => { updateSetting({ 'download.directory': '' }) }}>
+        <Text size={13} color={primary}>{t('download_directory_ask')}</Text>
+      </Pressable>}
+      <SettingsRow divider icon="document" label={t('download_filename_format')} value={nameText(format)}
+        hint={t('download_filename_preview', {
+          name: formatDownloadName(custom ?? format, t('download_example_title'), t('download_example_artist'), t('download_example_album')) + '.flac',
+        })} onPress={() => { setChooser('filename') }} />
+      {custom != null && <View style={styles.custom}>
+        <Text size={12} color={muted}>{t('download_filename_tokens')}</Text>
+        <TextInput value={custom} onChangeText={setCustom} maxLength={100}
+          autoCapitalize="none" autoCorrect={false} accessibilityLabel={t('download_name_custom')}
+          style={[styles.input, { borderColor: theme['c-border-background'], color: theme['c-font'] }]} />
+        <View style={styles.controls}>
+          <Pressable style={styles.action} accessibilityRole="button" onPress={() => { setCustom(null) }}>
+            <Text color={muted}>{t('cancel')}</Text>
+          </Pressable>
+          <Pressable style={styles.action} accessibilityRole="button" onPress={() => {
+            const next = custom.trim()
+            if (!isDownloadNameTemplate(next)) {
+              toast(t('download_filename_invalid'))
+              return
+            }
+            updateSetting({ 'download.filenameTemplate': next })
+            setCustom(null)
+          }}>
+            <Text color={primary}>{t('download_filename_save')}</Text>
+          </Pressable>
+        </View>
+      </View>}
+      {!hideManager && <SettingsRow divider icon="folder" label={t('download_manager')} onPress={() => { setVisible(true) }} />}
+    </SettingsCard>
     <TrackActionSheet
       visible={chooser != null}
       title={t(chooser === 'quality' ? 'download_preferred_quality' : 'download_filename_format')}
@@ -126,11 +114,10 @@ export default function DownloadSettings({ hideManager = false }: { hideManager?
 }
 
 const styles = StyleSheet.create({
-  settingRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52, paddingHorizontal: 12 },
-  preferenceHint: { marginHorizontal: 12, marginBottom: 9 },
+  preferenceHint: { marginLeft: 41, marginRight: 14, marginBottom: 7 },
+  ask: { marginLeft: 29 },
   custom: { marginHorizontal: 12, gap: 8 },
   input: { minHeight: 44, paddingHorizontal: 10, borderWidth: 1, borderRadius: 8 },
-  fill: { flex: 1 },
   controls: { flexDirection: 'row', gap: 8 },
   action: { minHeight: 44, alignSelf: 'flex-start', justifyContent: 'center', paddingHorizontal: 12 },
 })

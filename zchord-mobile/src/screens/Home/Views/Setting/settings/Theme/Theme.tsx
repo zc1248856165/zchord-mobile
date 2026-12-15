@@ -1,155 +1,67 @@
-import { memo, useCallback, useEffect, useState } from 'react'
-import { View, TouchableOpacity, type ImageSourcePropType } from 'react-native'
+import { useEffect, useState } from 'react'
+import { Pressable, StyleSheet, View } from 'react-native'
+import { useMobileColors } from '@/components/MobileDesign'
+import { ThemeSwatch } from '@/components/MobileDesign/ThemeGradient'
+import Text from '@/components/common/Text'
 import { setTheme } from '@/core/theme'
 import { useI18n } from '@/lang'
 import { useTheme } from '@/store/theme/hook'
+import { getAllThemes } from '@/theme/themes'
+import { DEFAULT_THEME_ID } from '@/theme/themes/defaults'
+import themes from '@/theme/themes/themes'
 
-import SubTitle from '../../components/SubTitle'
-import { BG_IMAGES, getAllThemes, type LocalTheme } from '@/theme/themes'
-import Text from '@/components/common/Text'
-import { createStyle } from '@/utils/tools'
-import { scaleSizeH } from '@/utils/pixelRatio'
-import { Icon } from '@/components/common/Icon'
-import ImageBackground from '@/components/common/ImageBackground'
-
-const ThemeItem = ({ id, name, color, image, setTheme, showAll }: {
-  id: string
-  name: string
-  color: string
-  showAll: boolean
-  image?: ImageSourcePropType
-  setTheme: (id: string) => void
-}) => {
+function ThemeCard({ id, label, color }: { id: string, label: string, color: string }) {
   const theme = useTheme()
-  const isActive = theme.id === id
-
-  return (
-    showAll || isActive ? (
-      <TouchableOpacity style={{ ...styles.item, width: scaleSizeH(ITEM_HEIGHT) }} activeOpacity={0.5} accessibilityRole="radio" accessibilityLabel={name} accessibilityState={{ checked: isActive }} onPress={() => { setTheme(id) }}>
-        <View style={{ ...styles.colorContent, width: scaleSizeH(COLOR_ITEM_HEIGHT), borderColor: isActive ? color : 'transparent' }}>
-          {
-            image
-              ? <ImageBackground style={{ ...styles.imageContent, width: scaleSizeH(IMAGE_HEIGHT), backgroundColor: color }}
-                  imageStyle={{ borderRadius: 4 }}
-                  source={image} />
-              : <View style={{ ...styles.imageContent, width: scaleSizeH(IMAGE_HEIGHT), backgroundColor: color }}></View>
-            }
-        </View>
-        <Text style={styles.name} size={12} color={isActive ? color : theme['c-font']} numberOfLines={1}>{name}</Text>
-      </TouchableOpacity>
-    ) : null
-  )
+  const colors = useMobileColors()
+  const checked = theme.id === id
+  const tint = checked ? colors.blue : colors.text
+  return <Pressable accessibilityRole="radio" accessibilityState={{ checked }} accessibilityLabel={label}
+    onPress={() => { setTheme(id) }}
+    style={({ pressed }) => [styles.card, {
+      backgroundColor: pressed ? colors.elevated : colors.panel,
+      borderColor: checked ? colors.blue : colors.line,
+    }]}>
+    <ThemeSwatch id={id} fallback={color} />
+    <View style={styles.caption}>
+      <Text style={styles.label} size={12} numberOfLines={1} adjustsFontSizeToFit color={tint}>{label}</Text>
+      {checked && <View style={[styles.check, { borderColor: tint }]} />}
+    </View>
+  </Pressable>
 }
 
-const MoreBtn = ({ showAll, setShowAll }: {
-  showAll: boolean
-  setShowAll: (showAll: boolean) => void
-}) => {
-  const theme = useTheme()
+const shortcuts = ['zchord_dark', DEFAULT_THEME_ID] as const
+
+export function ThemeShortcuts() {
   const t = useI18n()
-
-  return (
-    showAll ? null
-      : (
-          <TouchableOpacity style={styles.moreBtn} activeOpacity={0.5} onPress={() => { setShowAll(!showAll) }}>
-            <Text size={14} color={theme['c-primary-font']} numberOfLines={1}>{t('setting_basic_theme_more_btn_show')}</Text>
-            <Icon name="chevron-right" size={12} color={theme['c-primary-font']} />
-          </TouchableOpacity>
-        )
-
-  )
+  return <View style={styles.grid}>
+    {shortcuts.map(id => <ThemeCard key={id} id={id} label={t(`theme_${id}`)} color="transparent" />)}
+  </View>
 }
 
-interface ThemeInfo {
-  themes: Readonly<LocalTheme[]>
-  userThemes: LX.Theme[]
-  dataPath: string
-}
-const initInfo: ThemeInfo = { themes: [], userThemes: [], dataPath: '' }
-export default memo(() => {
-  const [showAll, setShowAll] = useState(false)
+export default function ThemePicker() {
   const t = useI18n()
-  const [themeInfo, setThemeInfo] = useState(initInfo)
-  const setThemeId = useCallback((id: string) => {
-    requestAnimationFrame(() => {
-      setTheme(id)
-    })
-  }, [])
-
+  const [custom, setCustom] = useState<LX.Theme[]>([])
   useEffect(() => {
-    void getAllThemes().then(setThemeInfo)
+    void getAllThemes().then(({ userThemes }) => { setCustom(userThemes) })
   }, [])
 
-  return (
-    <SubTitle title={t('setting_basic_theme')}>
-      <View style={styles.list}>
-        {
-          themeInfo.themes.map(({ id, config }) => {
-            return <ThemeItem
-              key={id}
-              color={config.themeColors['c-theme']}
-              image={config.extInfo['bg-image'] ? BG_IMAGES[config.extInfo['bg-image']] : undefined}
-              showAll={showAll}
-              id={id}
-              name={t(`theme_${id}`)}
-              setTheme={setThemeId} />
-          })
-        }
-        {
-          themeInfo.userThemes.map(({ id, name, config }) => {
-            return <ThemeItem
-              key={id}
-              color={config.themeColors['c-theme']}
-              // image={undefined}
-              showAll={showAll}
-              id={id}
-              name={name}
-              setTheme={setThemeId} />
-          })
-        }
-        <MoreBtn showAll={showAll} setShowAll={setShowAll} />
-      </View>
-    </SubTitle>
-  )
-})
+  return <View style={styles.section}>
+    <Text style={styles.heading}>{t('setting_basic_theme')}</Text>
+    <View style={styles.grid}>
+      {themes.map(({ id, config }) =>
+        <ThemeCard key={id} id={id} label={t(`theme_${id}`)} color={config.themeColors['c-theme']} />)}
+      {custom.map(({ id, name, config }) =>
+        <ThemeCard key={id} id={id} label={name} color={config.themeColors['c-theme']} />)}
+    </View>
+  </View>
+}
 
-const ITEM_HEIGHT = 62
-const COLOR_ITEM_HEIGHT = 36
-const IMAGE_HEIGHT = 29
-const styles = createStyle({
-  list: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-    marginTop: 5,
-  },
-  item: {
-    // marginRight: 15,
-    alignItems: 'center',
-    // marginTop: 5,
-    // backgroundColor: 'rgba(0,0,0,0.2)',
-  },
-  colorContent: {
-    height: COLOR_ITEM_HEIGHT,
-    borderRadius: 4,
-    borderWidth: 1.6,
-    alignItems: 'center',
-    justifyContent: 'center',
-    // backgroundColor: 'rgba(0,0,0,0.2)',
-  },
-  imageContent: {
-    height: IMAGE_HEIGHT,
-    borderRadius: 4,
-    // elevation: 1,
-  },
-  name: {
-    marginTop: 2,
-  },
-  moreBtn: {
-    marginLeft: 10,
-    flexDirection: 'row',
-    alignItems: 'center',
-    // justifyContent: 'center',
-    gap: 8,
-  },
+const styles = StyleSheet.create({
+  section: { gap: 12 },
+  heading: { fontWeight: '600' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
+  card: { width: '48.6%', gap: 9, padding: 11, borderRadius: 14, borderWidth: 1 },
+  caption: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 17 },
+  label: { flex: 1 },
+  check: { width: 6, height: 10, borderRightWidth: 1.6, borderBottomWidth: 1.6, transform: [{ rotate: '45deg' }], marginRight: 4, marginBottom: 3 },
 })
