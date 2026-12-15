@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { Platform } from 'react-native'
 import Section from '../components/Section'
 import AppIdentity from '../components/AppIdentity'
 import { SettingsCard, SettingsRow } from '../components/SettingsCard'
@@ -30,6 +31,9 @@ export default memo(function About() {
           onPress={() => { void openUrl(url) }} />)}
       <SettingsRow divider icon="document" label={t('settings_license')} onPress={showPactModal} />
     </SettingsCard>
-    <Text color={colors.muted} size={12}>{t('settings_credits')}</Text>
+    <Text color={colors.muted} size={12}>
+      {t('settings_credits')}
+      {Platform.OS === 'android' && `\n${t('settings_apk_notice')}`}
+    </Text>
   </Section>
 })

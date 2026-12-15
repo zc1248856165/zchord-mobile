@@ -4,6 +4,8 @@
 
 [下载 Android 版](https://github.com/zc1248856165/zchord-mobile/releases/latest) · [更新记录](CHANGELOG.md)
 
+<sub>知弦音乐基于洛雪音乐移动版（LX Music Mobile）修改而来。此安装包仅供个人测试，请在安装后 24 小时内卸载应用并删除 APK 文件。</sub>
+
 Android applicationId 和 Java namespace 为 `cn.zichord.music`，iOS 主应用 Bundle ID 为 `cn.zichord.music`。应用使用 `zchord://` 作为链接协议。
 
 ## 本地开发
