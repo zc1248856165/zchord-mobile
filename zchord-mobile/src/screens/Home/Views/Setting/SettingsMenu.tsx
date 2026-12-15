@@ -6,6 +6,7 @@ import Text from '@/components/common/Text'
 import { useI18n } from '@/lang'
 import { SettingsCard, SettingsRow } from './components/SettingsCard'
 import AppIdentity from './components/AppIdentity'
+import { ProjectLinks } from './settings/About'
 import { extraSettingsGroups, type SettingScreenIds } from './Main'
 import { DownloadManager } from './settings/Download'
 import { ThemeShortcuts } from './settings/Theme/Theme'
@@ -66,9 +67,14 @@ export default function SettingsMenu({ screen, open, onMore }: MenuProps & { onM
     </SettingsCard>
     <View style={styles.group}>
       <Text size={17} style={styles.title}>{t('settings_about_title')}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={t('setting_about')} onPress={() => { open('about') }}>
-        <AppIdentity />
-      </Pressable>
+      <View>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('setting_about')} style={styles.aboutRow}
+          onPress={() => { open('about') }}>
+          <View style={styles.identity}><AppIdentity /></View>
+          <Icon name="chevron-right" size={13} color={colors.muted} />
+        </Pressable>
+        <ProjectLinks />
+      </View>
     </View>
     {manager && <DownloadManager onClose={() => { setManager(false) }} onOpenSettings={() => {
       setManager(false)
@@ -83,4 +89,6 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 34 },
   heading: { fontWeight: '700', flex: 1 },
   title: { fontWeight: '700' },
+  aboutRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingRight: 14 },
+  identity: { flex: 1 },
 })
