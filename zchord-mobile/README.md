@@ -1,6 +1,8 @@
 # 知弦音乐移动端 · zchord-mobile
 
-[官网](https://music.zchord.cn) · [下载 Android 版](https://github.com/zc1248856165/zchord-mobile/releases/latest) · [更新记录](CHANGELOG.md)
+知弦音乐的正式官网域名为 `www.zchord.cn`。备案期间，请访问临时官网 [zchord.wikicv.cn](https://zchord.wikicv.cn/)。
+
+[下载 Android 版](https://github.com/zc1248856165/zchord-mobile/releases/latest) · [更新记录](CHANGELOG.md)
 
 Android applicationId 和 Java namespace 为 `cn.zichord.music`，iOS 主应用 Bundle ID 为 `cn.zichord.music`。应用使用 `zchord://` 作为链接协议。
 

@@ -68,6 +68,7 @@
   "setting_appearance": "外觀與介面",
   "settings_about_title": "關於",
   "settings_website": "知弦音樂官網",
+  "settings_website_filing": "正式網域 {official} 備案期間，暫用 {temporary}。",
   "settings_docs": "使用文件",
   "settings_website_download": "應用下載",
   "settings_upstream": "LX Music 行動版上游原始碼",

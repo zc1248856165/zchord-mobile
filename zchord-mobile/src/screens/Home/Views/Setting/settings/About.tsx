@@ -7,7 +7,7 @@ import { useMobileColors } from '@/components/MobileDesign'
 import { useI18n } from '@/lang'
 import Text from '@/components/common/Text'
 import { showPactModal } from '@/core/common'
-import { websiteOrigin, docsOrigin, downloadOrigin } from '@/config/zchord'
+import { websiteOrigin, officialWebsiteHost, temporaryWebsiteHost, docsOrigin, downloadOrigin } from '@/config/zchord'
 
 const links = [
   { icon: 'home', label: 'settings_website', url: websiteOrigin },
@@ -23,7 +23,11 @@ export default memo(function About() {
     <AppIdentity />
     <SettingsCard>
       {links.map(({ label, url, icon }, index) =>
-        <SettingsRow key={url} label={t(label)} icon={icon} divider={index > 0} onPress={() => { void openUrl(url) }} />)}
+        <SettingsRow key={url} label={t(label)} icon={icon} divider={index > 0}
+          hint={label === 'settings_website' && temporaryWebsiteHost
+            ? t('settings_website_filing', { official: officialWebsiteHost, temporary: temporaryWebsiteHost })
+            : undefined}
+          onPress={() => { void openUrl(url) }} />)}
       <SettingsRow divider icon="document" label={t('settings_license')} onPress={showPactModal} />
     </SettingsCard>
     <Text color={colors.muted} size={12}>{t('settings_credits')}</Text>

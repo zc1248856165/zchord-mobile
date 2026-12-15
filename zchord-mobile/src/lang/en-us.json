@@ -68,6 +68,7 @@
   "setting_appearance": "Appearance and interface",
   "settings_about_title": "About",
   "settings_website": "ZChord website",
+  "settings_website_filing": "Use {temporary} while the ICP filing for {official} is pending.",
   "settings_docs": "Documentation",
   "settings_website_download": "Download the app",
   "settings_upstream": "LX Music Mobile source code",

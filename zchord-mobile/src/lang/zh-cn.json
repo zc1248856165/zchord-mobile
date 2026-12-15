@@ -68,6 +68,7 @@
   "setting_appearance": "外观与界面",
   "settings_about_title": "关于",
   "settings_website": "知弦音乐官网",
+  "settings_website_filing": "正式域名 {official} 备案期间，暂用 {temporary}。",
   "settings_docs": "使用文档",
   "settings_website_download": "应用下载",
   "settings_upstream": "LX Music 移动版上游源码",
