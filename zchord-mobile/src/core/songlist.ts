@@ -26,8 +26,8 @@ export const getSortList = (source: LX.OnlineSource) => {
  * @param source
  * @returns
  */
-export const getTags = async<T extends LX.OnlineSource>(source: T) => {
-  if (songlistState.tags[source]) return songlistState.tags[source] as TagInfo<T>
+export const getTags = async<T extends LX.OnlineSource>(source: T, refresh = false) => {
+  if (!refresh && songlistState.tags[source]) return songlistState.tags[source] as TagInfo<T>
   const info = await (musicSdk[source]?.songList.getTags() as Promise<TagInfo<T>>)
   songlistActions.setTags(info, source)
   return info
@@ -78,7 +78,7 @@ export const getList = async(source: LX.OnlineSource, tabId: string, sortId: str
   }
 
   return musicSdk[source]?.songList.getList(sortId, tabId, page).then((result: ListInfo) => {
-    cache.set(pageKey, result)
+    if (result.list.length) cache.set(pageKey, result)
     return result
     // if (pageKey != listInfo.key) return
     // setList(result, tabId, sortId, page)

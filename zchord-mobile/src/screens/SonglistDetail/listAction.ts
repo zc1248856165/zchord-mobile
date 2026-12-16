@@ -9,6 +9,9 @@ import { type Source } from '@/store/songlist/state'
 
 const getListId = (id: string, source: LX.OnlineSource) => `${source}__${id}`
 
+export const findCollected = (id: string, source: Source) =>
+  listState.userList.find(item => item.source === source && item.sourceListId === id)
+
 export const handlePlay = async(id: string, source: Source, list?: LX.Music.MusicInfoOnline[], index = 0) => {
   const listId = getListId(id, source)
   let isPlayingList = false
@@ -34,7 +37,7 @@ export const handlePlay = async(id: string, source: Source, list?: LX.Music.Musi
 export const handleCollect = async(id: string, source: Source, name: string) => {
   const listId = getListId(id, source)
 
-  const targetList = listState.userList.find(l => l.sourceListId == listId)
+  const targetList = findCollected(id, source)
   if (targetList) {
     const confirm = await confirmDialog({
       message: global.i18n.t('duplicate_list_tip', { name: targetList.name }),
@@ -42,7 +45,7 @@ export const handleCollect = async(id: string, source: Source, name: string) => 
       confirmButtonText: global.i18n.t('confirm_button_text'),
     })
     if (!confirm) return
-    void syncSourceList(targetList)
+    await syncSourceList(targetList)
     return
   }
 

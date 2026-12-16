@@ -23,7 +23,7 @@ Android applicationId 和 Java namespace 为 `cn.zichord.music`，iOS 主应用 
 
 内置主题配色保存在 [palettes.json](src/theme/themes/palettes.json)。修改配色后运行 `npm run build:theme`，并一并提交生成的 `themes.ts`。新安装默认使用「知弦绿意」。
 
-Android 从 `package.json` 读取版本号与构建号。v1.10.0 的构建号为 82，通用包版本码为 82000，四个分架构包依次为 82001 至 82004。后续版本需同步更新锁文件、iOS 工程、[更新记录](CHANGELOG.md) 和 `publish/` 下的版本信息。
+Android 从 `package.json` 读取版本号与构建号。v1.11.0 的构建号为 83，通用包版本码为 83000，四个分架构包依次为 83001 至 83004。后续版本需同步更新锁文件、iOS 工程、[更新记录](CHANGELOG.md) 和 `publish/` 下的版本信息。
 
 在 `android/` 运行 `./gradlew :app:assembleRelease`。发布前使用同一份正式签名签署并验证各架构 APK，私钥和签名配置保存在仓库外。GitHub Release 标签采用 `v<版本号>`，附件包括 `zchord-mobile-v<版本号>-<架构>.apk`、`publish/version.json` 和 `SHA256SUMS.txt`。应用从最新正式 Release 读取版本信息。
 

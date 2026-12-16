@@ -66,7 +66,7 @@ export const storageDataPrefix = {
   ignoreVersionFailTipTimeKey: '@ignore_version_fail_tip_time',
   leaderboardSetting: '@leaderboard_setting',
   songListSetting: '@songist_setting',
-  searchSetting: '@search_setting',
+  playlistSearchHistoryList: '@playlist_search_history_list',
 
   fontSize: '@font_size',
 
@@ -139,12 +139,6 @@ export const DEFAULT_SETTING = {
     sortId: 'new',
     tagName: '',
     tagId: '',
-  },
-
-  search: {
-    temp_source: 'kw' as LX.OnlineSource,
-    source: 'all' as LX.OnlineSource | 'all',
-    type: 'music' as 'music' | 'songlist',
   },
 
   viewPrevState: {

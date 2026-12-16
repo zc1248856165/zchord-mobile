@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { CancelHomeSwipe } from '../HomeSwipe'
 import { Animated, Easing, StyleSheet, View, useWindowDimensions, type GestureResponderEvent } from 'react-native'
 import Search from '../Views/Search'
 import SongList from '../Views/SongList'
@@ -207,6 +208,7 @@ const Main = () => {
   const animation = useRef<Animated.CompositeAnimation | null>(null)
   const [preview, setPreview] = useState<number | null>(null)
   const swipeStart = useRef<{ x: number, y: number, page: CommonState['navActiveId'] } | null>(null)
+  const cancelSwipe = useCallback(() => { swipeStart.current = null }, [])
 
   useLayoutEffect(() => {
     animation.current?.stop()
@@ -303,7 +305,9 @@ const Main = () => {
             pointerEvents={active ? 'auto' : 'none'}
             importantForAccessibility={active ? 'auto' : 'no-hide-descendants'}
             accessibilityElementsHidden={!active}>
-            <Page active={active} preview={preview === index} />
+            <CancelHomeSwipe.Provider value={cancelSwipe}>
+              <Page active={active} preview={preview === index} />
+            </CancelHomeSwipe.Provider>
           </Animated.View>
         )
       })}

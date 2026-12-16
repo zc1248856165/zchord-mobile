@@ -1,12 +1,9 @@
-import searchState from '@/store/search/state'
+import type { SearchType } from '@/store/search/state'
 import searchActions from '@/store/search/action'
-import { getSearchHistory as getSearchHistoryFromStore, saveSearchHistory } from '@/utils/data'
 import settingState from '@/store/setting/state'
+import { storageDataPrefix } from '@/config/constant'
+import { getData, saveData } from '@/plugins/storage'
 
-
-export const setSearchType: typeof searchActions['setSearchType'] = (type) => {
-  searchActions.setSearchType(type)
-}
 export const setSearchText: typeof searchActions['setSearchText'] = (text) => {
   searchActions.setSearchText(text)
 }
@@ -17,23 +14,28 @@ export const setTipList: typeof searchActions['setTipList'] = (list) => {
   searchActions.setTipList(list)
 }
 
-export const getSearchHistory = async() => {
-  if (!searchState.historyList.length) searchActions.setHistoryWord(await getSearchHistoryFromStore())
-  return searchState.historyList
+// Existing history has no type information. Keep it under the original song search key.
+const keys = {
+  music: storageDataPrefix.searchHistoryList,
+  songlist: storageDataPrefix.playlistSearchHistoryList,
 }
-export const addHistoryWord = async(word: string) => {
-  if (!settingState.setting['search.isShowHistorySearch'] || !word) return
-  if (!searchState.historyList.length) searchActions.setHistoryWord(await getSearchHistoryFromStore())
-  const list = searchActions.addHistoryWord(word)
-  if (!list) return
-  void saveSearchHistory(list)
-}
-export const removeHistoryWord = (index: number) => {
-  const list = searchActions.removeHistoryWord(index)
-  void saveSearchHistory(list)
-}
-export const clearHistoryList = () => {
-  const list = searchActions.clearHistoryList()
-  void saveSearchHistory(list)
+const histories: Partial<Record<SearchType, Promise<string[]>>> = {}
+
+export async function getSearchHistory(type: SearchType) {
+  return histories[type] ??= getData<string[]>(keys[type]).then(list => list ?? []).catch(() => [])
 }
 
+export function saveHistoryList(type: SearchType, list: string[]) {
+  // Serialize writes for each key so clearing one search never races a pending save.
+  const previous = histories[type] ?? Promise.resolve([])
+  histories[type] = previous.then(async() => {
+    await saveData(keys[type], list).catch(() => {})
+    return list
+  })
+}
+
+export const addHistoryWord = async(type: SearchType, word: string) => {
+  if (!settingState.setting['search.isShowHistorySearch'] || !word) return
+  const list = await getSearchHistory(type)
+  if (list[0] !== word) saveHistoryList(type, [word, ...list.filter(value => value !== word)].slice(0, 15))
+}

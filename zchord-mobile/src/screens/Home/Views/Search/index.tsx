@@ -1,10 +1,9 @@
 import { useRef, useEffect, useMemo, useState } from 'react'
 import { type LayoutChangeEvent, View } from 'react-native'
 import HeaderBar, { type HeaderBarType } from './HeaderBar'
-import searchState, { type SearchType } from '@/store/search/state'
+import searchState from '@/store/search/state'
 import searchMusicState from '@/store/search/music/state'
 import searchSonglistState from '@/store/search/songlist/state'
-import { getSearchSetting, saveSearchSetting } from '@/utils/data'
 import { createStyle } from '@/utils/tools'
 import TipList, { type TipListType } from './TipList'
 import List from './List'
@@ -15,57 +14,42 @@ import { useSettingValue } from '@/store/setting/hook'
 const musicSources = searchMusicState.sources.filter(id => id !== 'all')
 const songlistSources = searchSonglistState.sources.filter(id => id !== 'all')
 
-export default function Search() {
+interface SearchProps {
+  playlist?: { source: LX.OnlineSource, onBack: () => void }
+}
+
+export default function Search({ playlist }: SearchProps) {
   const header = useRef<HeaderBarType>(null)
   const tips = useRef<TipListType>(null)
   const height = useRef(0)
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const [type, setType] = useState<SearchType>('music')
-  const [filters, setFilters] = useState<Partial<Record<SearchType, LX.OnlineSource[]>>>({})
-  const [query, setQuery] = useState(searchState.searchText)
+  const [filters, setFilters] = useState<LX.OnlineSource[]>([])
+  const [query, setQuery] = useState(playlist ? '' : searchState.searchText)
   const [submission, setSubmission] = useState(0)
-  const [ready, setReady] = useState(false)
   const raw = useSettingValue('common.sourcePreferences')
-  const available = type === 'music' ? musicSources : songlistSources
+  const available = playlist ? songlistSources : musicSources
   const selected = useMemo(() => enabledSources(readSourcePreferences(raw), available), [raw, available])
   const visible = useMemo(() => {
-    const filtered = selected.filter(id => filters[type]?.includes(id))
+    const filtered = selected.filter(id => filters.includes(id))
     return filtered.length ? filtered : selected
-  }, [filters, selected, type])
-  const tipSource = selected.includes('kw') ? 'kw' : undefined
+  }, [filters, selected])
+  const tipSource = !playlist && selected.includes('kw') ? 'kw' : undefined
 
   useEffect(() => {
-    let active = true
-    void getSearchSetting().then(info => {
-      if (!active) return
-      setType(info.type)
-      setReady(true)
-    })
-
-    const changeType = (value: SearchType) => {
-      setType(value)
-      void saveSearchSetting({ type: value })
-    }
-    global.app_event.on('searchTypeChanged', changeType)
+    if (!playlist) header.current?.setText(searchState.searchText)
     return () => {
-      active = false
       if (timeout.current) clearTimeout(timeout.current)
-      global.app_event.off('searchTypeChanged', changeType)
     }
-  }, [])
+  }, [playlist])
 
   useEffect(() => {
-    header.current?.setText(searchState.searchText)
-  }, [])
-
-  useEffect(() => {
-    if (timeout.current) clearTimeout(timeout.current)
-    if (!tipSource) {
+    if (!playlist && !tipSource) {
+      if (timeout.current) clearTimeout(timeout.current)
       setTipListInfo('', searchState.temp_source)
       setTipList([])
       tips.current?.hide()
     }
-  }, [tipSource])
+  }, [playlist, tipSource])
 
   const schedule = (action: () => void) => {
     if (timeout.current) clearTimeout(timeout.current)
@@ -80,10 +64,10 @@ export default function Search() {
   const submit = (value: string) => {
     const text = value.trim()
     hideTips()
-    setSearchText(text)
+    if (!playlist) setSearchText(text)
     header.current?.setText(text)
     header.current?.blur()
-    void addHistoryWord(text)
+    void addHistoryWord(playlist ? 'songlist' : 'music', text)
     setQuery(text)
     setSubmission(revision => revision + 1)
   }
@@ -92,9 +76,9 @@ export default function Search() {
 
   return (
     <View style={styles.container}>
-      <HeaderBar ref={header} available={selected} selected={visible} onFilter={ids => {
+      <HeaderBar ref={header} onBack={playlist?.onBack} available={selected} selected={visible} onFilter={ids => {
         hideTips()
-        setFilters(current => ({ ...current, [type]: ids }))
+        setFilters(ids)
       }}
         onTipSearch={text => {
           if (tipSource) schedule(() => { tips.current?.search(text, height.current) })
@@ -105,7 +89,7 @@ export default function Search() {
         }} />
       <View style={styles.content} onLayout={handleLayout}>
         {tipSource && <TipList ref={tips} onSearch={submit} />}
-        {ready && <List query={query} submission={submission} type={type} sources={selected} visibleSources={visible} onSearch={submit} />}
+        <List query={query} submission={submission} playlistSource={playlist?.source} sources={selected} visibleSources={visible} onSearch={submit} />
       </View>
     </View>
   )

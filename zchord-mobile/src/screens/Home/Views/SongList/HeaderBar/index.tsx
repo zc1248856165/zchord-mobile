@@ -1,65 +1,109 @@
-import { forwardRef, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
-
-// import { useGetter, useDispatch } from '@/store'
-import SortTab, { type SortTabProps, type SortTabType } from './SortTab'
-// import Tag from './Tag'
-// import OpenList from './OpenList'
-import { createStyle } from '@/utils/tools'
-// import { BorderWidths } from '@/theme'
-import SourceSelector, {
-  type SourceSelectorType,
-  type SourceSelectorProps,
-} from './SourceSelector'
+import { useContext, useState } from 'react'
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
+import SourcePicker from '@/components/SourcePicker'
+import { Icon } from '@/components/common/Icon'
+import Text from '@/components/common/Text'
+import { useMobileColors } from '@/components/MobileDesign'
+import { useI18n } from '@/lang'
 import { type Source } from '@/store/songlist/state'
-// import { useTheme } from '@/store/theme/hook'
-import Tag, { type TagType, type TagProps } from './Tag'
-import OpenList, { type OpenListType } from './OpenList'
-// import { BorderWidths } from '@/theme'
+import { toast } from '@/utils/tools'
+import { CancelHomeSwipe } from '../../../HomeSwipe'
+import type { Tag } from '../recommendations'
+import ImportSheet from './OpenList'
 
-export interface HeaderBarProps {
-  onSortChange: SortTabProps['onSortChange']
-  onTagChange: TagProps['onTagChange']
-  onSourceChange: SourceSelectorProps['onSourceChange']
+interface Props {
+  source: Source
+  sources: Source[]
+  onChoose: (source: Source) => void
+  onSearch: () => void
+  back?: () => void
 }
 
-export interface HeaderBarType {
-  setSource: (source: Source, sortId: string, tagName: string, tagId: string) => void
-}
-
-
-export default forwardRef<HeaderBarType, HeaderBarProps>(({ onSortChange, onTagChange, onSourceChange }, ref) => {
-  const sortTabRef = useRef<SortTabType>(null)
-  const tagRef = useRef<TagType>(null)
-  const openListRef = useRef<OpenListType>(null)
-  const sourceSelectorRef = useRef<SourceSelectorType>(null)
-  // const theme = useTheme()
-
-  useImperativeHandle(ref, () => ({
-    setSource(source, sortId, tagName, tagId) {
-      sortTabRef.current?.setSource(source, sortId)
-      tagRef.current?.setSelectedTagInfo(source, tagName, tagId)
-      sourceSelectorRef.current?.setSource(source)
-      openListRef.current?.setInfo(source)
-    },
-  }), [])
-
-
-  return (
-    <View style={styles.container}>
-      <View style={styles.searchBar}>
-        <Tag ref={tagRef} onTagChange={onTagChange} />
-        <View style={styles.spacer} />
-        <OpenList ref={openListRef} />
-        <SourceSelector ref={sourceSelectorRef} onSourceChange={onSourceChange} />
-      </View>
-      <SortTab ref={sortTabRef} onSortChange={onSortChange} />
+function ImportPlaylistIcon() {
+  const colors = useMobileColors()
+  return <View accessible={false} pointerEvents="none" style={styles.importIcon}>
+    <View style={[styles.outline, { borderColor: colors.text }]}>
+      {[0, 1, 2].map(row => <View key={row}
+        style={[styles.stroke, { backgroundColor: colors.text, width: row === 1 ? 4.5 : 8 }]} />)}
     </View>
-  )
-})
+    <View style={[styles.opening, { backgroundColor: colors.background }]} />
+    <View style={[styles.arrow, { backgroundColor: colors.blue }]} />
+    <View style={[styles.arrowHead, { borderColor: colors.blue }]} />
+  </View>
+}
 
-const styles = createStyle({
-  container: { paddingHorizontal: 16, paddingBottom: 7, gap: 7, zIndex: 2 },
-  searchBar: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  spacer: { flex: 1 },
+export default function HeaderBar({ source, sources, onChoose, onSearch, back }: Props) {
+  const t = useI18n()
+  const colors = useMobileColors()
+  const [importing, setImporting] = useState(false)
+  return <>
+    <View style={styles.top}>
+      {back && <Pressable onPress={back} accessibilityRole="button" accessibilityLabel={t('back')} style={[styles.icon, styles.back]}>
+        <Icon name="chevron-left" size={17} color={colors.muted} />
+      </Pressable>}
+      <Text accessibilityRole="header" numberOfLines={1} size={back ? 19 : 25} style={styles.title}>
+        {t(back ? 'mobile_more_playlists' : 'nav_songlist')}
+      </Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('playlist_search')} style={styles.icon}
+        onPress={onSearch} onLongPress={() => { toast(t('playlist_search')) }}>
+        <Icon name="search-2" size={21} color={colors.text} />
+      </Pressable>
+      {!back && <Pressable accessibilityRole="button" accessibilityLabel={t('playlist_import')} style={styles.icon}
+        onPress={() => { setImporting(true) }} onLongPress={() => { toast(t('playlist_import')) }}>
+        <ImportPlaylistIcon />
+      </Pressable>}
+      <SourcePicker available={sources} selection={[source]} onApply={([next]) => { if (next) onChoose(next) }}
+        renderTrigger={open => <Pressable accessibilityRole="button" accessibilityLabel={t('source_picker_title')}
+          style={styles.icon} onPress={open}>
+          <Icon name="slider" size={22} color={colors.text} />
+        </Pressable>} />
+    </View>
+    {importing && <ImportSheet source={source} sources={sources} onClose={() => { setImporting(false) }} />}
+  </>
+}
+
+export function TagTabs({ tags, selected, onTag, retry, wrap }: {
+  tags: Tag[]
+  selected?: string
+  onTag: (id: string) => void
+  retry?: () => void
+  wrap?: boolean
+}) {
+  const t = useI18n()
+  const colors = useMobileColors()
+  const cancelSwipe = useContext(CancelHomeSwipe)
+  const chips = tags.map(({ id, name }) => {
+    const active = selected === id
+    return <Pressable key={id} accessibilityRole="tab" accessibilityState={{ selected: active }} hitSlop={{ top: 4, bottom: 4 }}
+      onPress={() => { onTag(id) }} style={[styles.chip, wrap && styles.tag, { backgroundColor: active ? colors.selected : colors.panel }]}>
+      <Text size={12} color={active ? colors.blue : colors.muted} style={active && styles.strong}>{name}</Text>
+    </Pressable>
+  })
+  if (wrap) return <View style={styles.wrap}>{chips}</View>
+  return <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabs} contentContainerStyle={styles.row}
+    onTouchStart={cancelSwipe}>
+    {chips}
+    {retry && <Pressable accessibilityRole="button" style={styles.chip} onPress={retry}>
+      <Text size={12} color={colors.blue}>{t('playlist_retry_tags')}</Text>
+    </Pressable>}
+  </ScrollView>
+}
+
+const styles = StyleSheet.create({
+  top: { flexDirection: 'row', alignItems: 'center', minHeight: 54, paddingLeft: 16, paddingRight: 7 },
+  title: { flex: 1, fontWeight: '800' },
+  icon: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
+  importIcon: { width: 24, height: 20 },
+  outline: { flex: 1, marginLeft: 6, borderWidth: 1.6, borderRadius: 3.5, paddingRight: 2.4, paddingVertical: 3.2, alignItems: 'flex-end', justifyContent: 'space-between' },
+  stroke: { height: 1.5, borderRadius: 1 },
+  opening: { position: 'absolute', left: 5, top: 5, width: 3, height: 10 },
+  arrow: { position: 'absolute', left: 0, top: 9, width: 12.5, height: 2, borderRadius: 1 },
+  arrowHead: { position: 'absolute', left: 5, top: 6.4, width: 7.2, height: 7.2, borderRightWidth: 2, borderTopWidth: 2, transform: [{ rotate: '45deg' }] },
+  back: { marginLeft: -13 },
+  tabs: { flexGrow: 0, flexShrink: 0 },
+  row: { paddingHorizontal: 16, paddingTop: 6, paddingBottom: 16, gap: 8 },
+  chip: { minHeight: 32, paddingHorizontal: 14, borderRadius: 20, justifyContent: 'center' },
+  tag: { borderRadius: 9, paddingHorizontal: 13 },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingBottom: 5 },
+  strong: { fontWeight: '700' },
 })

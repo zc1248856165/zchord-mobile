@@ -1,4 +1,4 @@
-import { useRef, forwardRef, useImperativeHandle, useState } from 'react'
+import { useRef, forwardRef, useImperativeHandle, useState, type ReactElement } from 'react'
 import { View } from 'react-native'
 import { SectionLabel } from '@/components/MobileDesign'
 import { useI18n } from '@/lang'
@@ -21,7 +21,7 @@ export interface OnlineListProps {
   onLoadMore: ListProps['onLoadMore']
   onPlayList?: ListProps['onPlayList']
   progressViewOffset?: ListProps['progressViewOffset']
-  ListHeaderComponent?: ListProps['ListHeaderComponent']
+  ListHeaderComponent?: ReactElement
   checkHomePagerIdle?: boolean
   rowType?: RowInfoType
   selectionPage?: CommonState['navActiveId']
@@ -89,20 +89,31 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
     void collectTracks(tracks).then(ok => { if (ok && selecting) exitSelection() })
   }
 
+  const selectionRow = hasRows && !selecting && (
+    <View style={[styles.header, ListHeaderComponent && styles.playlistHeader]}>
+      <View style={styles.headerLabel}><SectionLabel title={t(selectionPage === 'nav_search' ? 'mobile_search_results'
+        : selectionPage === 'nav_top' ? 'mobile_rank_tracks' : 'search_type_music')} /></View>
+      <SelectionButton labelled onPress={() => { setMode('single'); setSelecting(true) }} />
+    </View>
+  )
+  // Keep the playlist header mounted so its loaded details survive selection mode.
+  const listHeader = ListHeaderComponent && (
+    <View style={selecting ? styles.hidden : undefined}>
+      {ListHeaderComponent}
+      {selectionRow}
+    </View>
+  )
+
   return (
     <View style={styles.container}>
       {selecting
         ? <MultipleModeBar count={selection.count} total={selection.total} mode={mode}
             onSwitchMode={setMode} onSelectAll={all => listRef.current?.selectAll(all)} onCancel={exitSelection} />
-        : hasRows && <View style={styles.header}>
-            <View style={styles.headerLabel}><SectionLabel title={t(selectionPage === 'nav_search' ? 'mobile_search_results'
-              : selectionPage === 'nav_top' ? 'mobile_rank_tracks' : 'search_type_music')} /></View>
-            <SelectionButton labelled onPress={() => { setMode('single'); setSelecting(true) }} />
-          </View>}
+        : !ListHeaderComponent && selectionRow}
       <List ref={listRef}
         onShowMenu={showMenu} selecting={selecting} selectMode={mode} onSelectionChange={setSelection}
         onRefresh={onRefresh} onLoadMore={onLoadMore} onPlayList={onPlayList}
-        progressViewOffset={progressViewOffset} ListHeaderComponent={ListHeaderComponent}
+        progressViewOffset={progressViewOffset} ListHeaderComponent={listHeader}
         checkHomePagerIdle={checkHomePagerIdle} rowType={rowType} ranked={selectionPage === 'nav_top'} />
       {selecting && <SelectionActions count={selection.count}
         onDownload={() => { withSelection(tracks => { void downloadTracks(tracks) }) }}
@@ -128,6 +139,8 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
 
 const styles = createStyle({
   container: { flex: 1 },
+  hidden: { display: 'none' },
+  playlistHeader: { paddingTop: 9, paddingBottom: 5 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16 },
   headerLabel: { flex: 1 },
 })

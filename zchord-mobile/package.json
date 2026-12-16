@@ -1,7 +1,7 @@
 {
   "name": "zchord-mobile",
-  "version": "1.10.0",
-  "versionCode": 82,
+  "version": "1.11.0",
+  "versionCode": 83,
   "private": true,
   "scripts": {
     "postinstall": "node dependencies-patch.js",

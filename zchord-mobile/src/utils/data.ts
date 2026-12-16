@@ -16,8 +16,6 @@ const listScrollPositionKey = storageDataPrefix.listScrollPosition
 const listUpdateInfoKey = storageDataPrefix.listUpdateInfo
 const ignoreVersionKey = storageDataPrefix.ignoreVersion
 const ignoreVersionFailTipTimeKey = storageDataPrefix.ignoreVersionFailTipTimeKey
-const searchSettingKey = storageDataPrefix.searchSetting
-const searchHistoryListKey = storageDataPrefix.searchHistoryList
 const songListSettingKey = storageDataPrefix.songListSetting
 const leaderboardSettingKey = storageDataPrefix.leaderboardSetting
 const listPrevSelectIdKey = storageDataPrefix.listPrevSelectId
@@ -37,19 +35,11 @@ let listPosition: LX.List.ListPositionInfo
 let listPrevSelectId: string
 let listUpdateInfo: LX.List.ListUpdateInfo
 
-let searchSetting: typeof DEFAULT_SETTING['search']
 let songListSetting: typeof DEFAULT_SETTING['songList']
 let leaderboardSetting: typeof DEFAULT_SETTING['leaderboard']
-let searchHistoryList: string[]
 
 const saveListPositionThrottle = throttle(() => {
   void saveData(listScrollPositionKey, listPosition)
-}, 1000)
-const saveSearchSettingThrottle = throttle(() => {
-  void saveData(searchSettingKey, searchSetting)
-}, 1000)
-const saveSearchHistoryThrottle = throttle(() => {
-  void saveData(searchHistoryListKey, searchHistoryList)
 }, 1000)
 const saveSongListSettingThrottle = throttle(() => {
   void saveData(songListSettingKey, songListSetting)
@@ -215,34 +205,6 @@ export const getOpenStoragePath = async() => {
     openStoragePath = await getData<string | null>(openStoragePathPrefix)
   }
   return openStoragePath
-}
-
-export const getSearchSetting = async() => {
-  // eslint-disable-next-line require-atomic-updates
-  searchSetting ??= await getData(searchSettingKey) ?? { ...DEFAULT_SETTING.search }
-  return { ...searchSetting }
-}
-export const saveSearchSetting = async(setting: Partial<typeof DEFAULT_SETTING['search']>) => {
-  if (!searchSetting) await getSearchSetting()
-  let requiredSave = false
-  if (setting.source && searchSetting.source != setting.source) requiredSave = true
-  if (setting.type && searchSetting.type != setting.type) requiredSave = true
-  if (setting.temp_source && searchSetting.temp_source != setting.temp_source) requiredSave = true
-
-  if (!requiredSave) return
-  searchSetting = Object.assign(searchSetting, setting)
-  saveSearchSettingThrottle()
-}
-
-export const getSearchHistory = async() => {
-  // eslint-disable-next-line require-atomic-updates
-  searchHistoryList ??= await getData(searchHistoryListKey) ?? []
-  return [...searchHistoryList]
-}
-export const saveSearchHistory = async(historyList: typeof searchHistoryList) => {
-  // if (!searchHistoryList) await getSearchHistory()
-  searchHistoryList = historyList
-  saveSearchHistoryThrottle()
 }
 
 export const getSongListSetting = async() => {
