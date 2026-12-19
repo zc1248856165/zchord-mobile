@@ -2,7 +2,7 @@ import type { SearchType } from '@/store/search/state'
 import searchActions from '@/store/search/action'
 import settingState from '@/store/setting/state'
 import { storageDataPrefix } from '@/config/constant'
-import { getData, saveData } from '@/plugins/storage'
+import { getData, saveData, removeDataMultiple } from '@/plugins/storage'
 
 export const setSearchText: typeof searchActions['setSearchText'] = (text) => {
   searchActions.setSearchText(text)
@@ -14,28 +14,53 @@ export const setTipList: typeof searchActions['setTipList'] = (list) => {
   searchActions.setTipList(list)
 }
 
-// Existing history has no type information. Keep it under the original song search key.
-const keys = {
-  music: storageDataPrefix.searchHistoryList,
-  songlist: storageDataPrefix.playlistSearchHistoryList,
-}
-const histories: Partial<Record<SearchType, Promise<string[]>>> = {}
-
-export async function getSearchHistory(type: SearchType) {
-  return histories[type] ??= getData<string[]>(keys[type]).then(list => list ?? []).catch(() => [])
+export interface HistoryEntry {
+  type: SearchType
+  word: string
 }
 
-export function saveHistoryList(type: SearchType, list: string[]) {
-  // Serialize writes for each key so clearing one search never races a pending save.
-  const previous = histories[type] ?? Promise.resolve([])
-  histories[type] = previous.then(async() => {
-    await saveData(keys[type], list).catch(() => {})
-    return list
+async function readHistory(): Promise<HistoryEntry[]> {
+  const saved = await getData<HistoryEntry[]>(storageDataPrefix.combinedSearchHistory)
+  if (saved) return saved
+  // v1.11 stored two lists with no timestamps. Keep the order within each.
+  const [songs, lists] = await Promise.all([
+    getData<string[]>(storageDataPrefix.searchHistoryList),
+    getData<string[]>(storageDataPrefix.playlistSearchHistoryList),
+  ])
+  const entries: HistoryEntry[] = []
+  for (let i = 0; i < Math.max(songs?.length ?? 0, lists?.length ?? 0); i++) {
+    if (songs?.[i]) entries.push({ type: 'music', word: songs[i] })
+    if (lists?.[i]) entries.push({ type: 'songlist', word: lists[i] })
+  }
+  return entries
+}
+
+let history: Promise<HistoryEntry[]> | undefined
+
+export async function getSearchHistory() {
+  return history ??= readHistory().catch(() => {
+    history = undefined
+    return []
   })
 }
 
-export const addHistoryWord = async(type: SearchType, word: string) => {
+async function updateHistory(update: (items: HistoryEntry[]) => HistoryEntry[], removeLegacy = false) {
+  history = getSearchHistory().then(async entries => {
+    const next = update(entries)
+    try {
+      await saveData(storageDataPrefix.combinedSearchHistory, next)
+      if (removeLegacy) await removeDataMultiple([storageDataPrefix.searchHistoryList, storageDataPrefix.playlistSearchHistoryList])
+    } catch { /* Keep this session usable when storage is unavailable. */ }
+    return next
+  })
+  return history
+}
+
+export async function removeHistory(entry?: HistoryEntry) {
+  return updateHistory(items => entry ? items.filter(item => item.type !== entry.type || item.word !== entry.word) : [], true)
+}
+
+export async function addHistoryWord(type: SearchType, word: string) {
   if (!settingState.setting['search.isShowHistorySearch'] || !word) return
-  const list = await getSearchHistory(type)
-  if (list[0] !== word) saveHistoryList(type, [word, ...list.filter(value => value !== word)].slice(0, 15))
+  return updateHistory(items => [{ type, word }, ...items.filter(item => item.word !== word || item.type !== type)].slice(0, 30))
 }

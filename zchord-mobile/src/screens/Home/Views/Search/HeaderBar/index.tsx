@@ -46,7 +46,7 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({
       </Pressable>}
       <View style={[styles.searchBar, { backgroundColor: colors.panel, borderColor: colors.line }]}>
         <Icon name="search-2" size={17} color={colors.muted} />
-        <SearchInput ref={searchInputRef} playlist={!!onBack}
+        <SearchInput ref={searchInputRef}
           onChangeText={onTipSearch} onSubmit={onSearch} onBlur={onHideTipList} onTouchStart={onShowTipList} />
       </View>
       <SourcePicker available={available} selection={selected} multiple onApply={onFilter}

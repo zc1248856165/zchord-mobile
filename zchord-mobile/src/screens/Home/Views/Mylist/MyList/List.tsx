@@ -60,7 +60,7 @@ function PlaylistShortcut({ item, index, onOpen, onShowMenu }: {
 }) {
   const colors = useMobileColors()
   const t = useI18n()
-  const summary = usePlaylistSummary(item.id)
+  const summary = usePlaylistSummary(item.id, false)
   const control = useRef<TouchableOpacity>(null)
   const showMenu = () => control.current?.measure((_x, _y, w, h, x, y) => {
     onShowMenu({ listInfo: item, index }, { x, y, w, h })

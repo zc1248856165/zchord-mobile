@@ -3,7 +3,6 @@ import Input, { type InputType, type InputProps } from '@/components/common/Inpu
 import { useI18n } from '@/lang'
 
 export interface SearchInputProps {
-  playlist: boolean
   onChangeText: (text: string) => void
   onSubmit: (text: string) => void
   onBlur: () => void
@@ -16,7 +15,7 @@ export interface SearchInputType {
   blur: () => void
 }
 
-export default forwardRef<SearchInputType, SearchInputProps>(({ playlist, onChangeText, onSubmit, onBlur, onTouchStart }, ref) => {
+export default forwardRef<SearchInputType, SearchInputProps>(({ onChangeText, onSubmit, onBlur, onTouchStart }, ref) => {
   const [text, setText] = useState('')
   const t = useI18n()
   const inputRef = useRef<InputType>(null)
@@ -51,8 +50,8 @@ export default forwardRef<SearchInputType, SearchInputProps>(({ playlist, onChan
   return (
     <Input
       ref={inputRef}
-      autoFocus={playlist}
-      placeholder={t(playlist ? 'playlist_search' : 'source_picker_search_placeholder')}
+      autoFocus
+      placeholder={t('search_combined')}
       returnKeyType="search"
       value={text}
       onChangeText={handleChangeText}

@@ -1,3 +1,4 @@
+import { initHeartHistory } from '@/core/player/heartHistory'
 import initPlayer from './player'
 import initPlayInfo from './playInfo'
 import initPlayStatus from './playStatus'
@@ -10,6 +11,7 @@ import initLyric from './lyric'
 export default async(setting: LX.AppSetting) => {
   await initPlayer(setting)
   await initLyric(setting)
+  await initHeartHistory()
   await initPlayInfo(setting)
   initPlayStatus()
   initPlayerEvent()

@@ -1,3 +1,4 @@
+import type { SearchType } from '@/store/search/state'
 import MusicList from './MusicList'
 import BlankView from './BlankView'
 import SonglistList from './SonglistList'
@@ -12,7 +13,7 @@ interface ListProps {
   playlistSource?: LX.OnlineSource
   sources: LX.OnlineSource[]
   visibleSources: LX.OnlineSource[]
-  onSearch: (keyword: string) => void
+  onSearch: (keyword: string, type?: SearchType) => void
 }
 
 export default function List({ query, submission, playlistSource, sources, visibleSources, onSearch }: ListProps) {

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { CancelHomeSwipe } from '../HomeSwipe'
 import { Animated, Easing, StyleSheet, View, useWindowDimensions, type GestureResponderEvent } from 'react-native'
-import Search from '../Views/Search'
+import Heart from '../Views/Heart'
 import SongList from '../Views/SongList'
 import Mylist from '../Views/Mylist'
 import Leaderboard from '../Views/Leaderboard'
@@ -18,14 +18,14 @@ const hideKeys = [
   'theme.fontShadow',
 ] as Readonly<Array<keyof LX.AppSetting>>
 
-const SearchPage = ({ preview, active }: { preview: boolean, active: boolean }) => {
-  const [visible, setVisible] = useState(commonState.navActiveId == 'nav_search')
-  const component = useMemo(() => <Search />, [])
+const HeartPage = ({ preview, active }: { preview: boolean, active: boolean }) => {
+  const [visible, setVisible] = useState(commonState.navActiveId == 'nav_heart')
+  const component = useMemo(() => <Heart />, [])
   useEffect(() => {
     let currentId: CommonState['navActiveId'] = commonState.navActiveId
     const handleNavIdUpdate = (id: CommonState['navActiveId']) => {
       currentId = id
-      if (id == 'nav_search') {
+      if (id == 'nav_heart') {
         requestAnimationFrame(() => {
           setVisible(true)
         })
@@ -54,13 +54,13 @@ const SearchPage = ({ preview, active }: { preview: boolean, active: boolean }) 
   return visible || active || preview ? component : null
 }
 const SongListPage = ({ preview, active }: { preview: boolean, active: boolean }) => {
-  const [visible, setVisible] = useState(commonState.navActiveId == 'nav_songlist')
+  const [visible, setVisible] = useState(commonState.navActiveId == 'nav_search')
   const component = useMemo(() => <SongList />, [])
   useEffect(() => {
     let currentId: CommonState['navActiveId'] = commonState.navActiveId
     const handleNavIdUpdate = (id: CommonState['navActiveId']) => {
       currentId = id
-      if (id == 'nav_songlist') {
+      if (id == 'nav_search') {
         requestAnimationFrame(() => {
           setVisible(true)
         })
@@ -82,7 +82,7 @@ const SongListPage = ({ preview, active }: { preview: boolean, active: boolean }
       global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
       global.state_event.off('themeUpdated', handleHide)
       global.state_event.off('languageChanged', handleHide)
-      global.state_event.on('configUpdated', handleConfigUpdated)
+      global.state_event.off('configUpdated', handleConfigUpdated)
     }
   }, [])
 
@@ -118,7 +118,7 @@ const LeaderboardPage = ({ preview, active }: { preview: boolean, active: boolea
       global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
       global.state_event.off('themeUpdated', handleHide)
       global.state_event.off('languageChanged', handleHide)
-      global.state_event.on('configUpdated', handleConfigUpdated)
+      global.state_event.off('configUpdated', handleConfigUpdated)
     }
   }, [])
 
@@ -153,7 +153,7 @@ const MylistPage = ({ preview, active }: { preview: boolean, active: boolean }) 
       global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
       global.state_event.off('themeUpdated', handleHide)
       global.state_event.off('languageChanged', handleHide)
-      global.state_event.on('configUpdated', handleConfigUpdated)
+      global.state_event.off('configUpdated', handleConfigUpdated)
     }
   }, [])
 
@@ -180,20 +180,20 @@ const SettingPage = ({ preview, active }: { preview: boolean, active: boolean })
 }
 
 const viewMap = {
-  nav_search: 0,
-  nav_songlist: 1,
+  nav_heart: 0,
+  nav_search: 1,
   nav_top: 2,
   nav_love: 3,
   nav_setting: 4,
 }
 const indexMap = [
+  'nav_heart',
   'nav_search',
-  'nav_songlist',
   'nav_top',
   'nav_love',
   'nav_setting',
 ] as const
-const pages = [SearchPage, SongListPage, LeaderboardPage, MylistPage, SettingPage]
+const pages = [HeartPage, SongListPage, LeaderboardPage, MylistPage, SettingPage]
 
 const SWIPE_CAPTURE_DISTANCE = 16
 const SWIPE_EDGE_INSET = 24

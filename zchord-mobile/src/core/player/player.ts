@@ -215,7 +215,7 @@ const handleRestorePlay = async(restorePlayInfo: LX.Player.SavedPlayInfo) => {
     setStatusText(global.i18n.t('lyric__load_error'))
   })
 
-  if (settingState.setting['player.togglePlayMethod'] == 'random' && !playMusicInfo.isTempPlay) addPlayedList(playMusicInfo as LX.Player.PlayMusicInfo)
+  if (playMusicInfo.listId !== LIST_IDS.HEART && settingState.setting['player.togglePlayMethod'] == 'random' && !playMusicInfo.isTempPlay) addPlayedList(playMusicInfo as LX.Player.PlayMusicInfo)
 }
 
 
@@ -283,7 +283,7 @@ const handlePlay = async() => {
   clearLoadTimeout()
 
 
-  if (settingState.setting['player.togglePlayMethod'] == 'random' && !playMusicInfo.isTempPlay) addPlayedList(playMusicInfo as LX.Player.PlayMusicInfo)
+  if (playMusicInfo.listId !== LIST_IDS.HEART && settingState.setting['player.togglePlayMethod'] == 'random' && !playMusicInfo.isTempPlay) addPlayedList(playMusicInfo as LX.Player.PlayMusicInfo)
 
   debouncePlay(musicInfo)
 }
@@ -353,8 +353,9 @@ export const getNextPlayMusicInfo = async(): Promise<LX.Player.PlayMusicInfo | n
   const currentListId = playInfo.playerListId
   if (!currentListId) return null
   const currentList = getList(currentListId)
+  if (currentListId === LIST_IDS.HEART && currentList.length < 2) return null
 
-  const playedList = playerState.playedList
+  const playedList = currentListId === LIST_IDS.HEART ? [] : playerState.playedList
   if (playedList.length) { // 移除已播放列表内不存在原列表的歌曲
     let currentId: string
     if (playMusicInfo.isTempPlay) {
@@ -391,7 +392,7 @@ export const getNextPlayMusicInfo = async(): Promise<LX.Player.PlayMusicInfo | n
   if (playerIndex == -1 && filteredList.length) playerIndex = 0
   let nextIndex = playerIndex
 
-  let togglePlayMethod = settingState.setting['player.togglePlayMethod']
+  let togglePlayMethod = currentListId === LIST_IDS.HEART ? 'listLoop' : settingState.setting['player.togglePlayMethod']
   switch (togglePlayMethod) {
     case 'listLoop':
       nextIndex = playerIndex === filteredList.length - 1 ? 0 : playerIndex + 1
@@ -451,8 +452,9 @@ export const playNext = async(isAutoToggle = false): Promise<void> => {
   const currentListId = playInfo.playerListId
   if (!currentListId) return handleToggleStop()
   const currentList = getList(currentListId)
+  if (currentListId === LIST_IDS.HEART && currentList.length < 2) return
 
-  const playedList = playerState.playedList
+  const playedList = currentListId === LIST_IDS.HEART ? [] : playerState.playedList
 
   if (playedList.length) { // 移除已播放列表内不存在原列表的歌曲
     let currentId: string
@@ -497,7 +499,7 @@ export const playNext = async(isAutoToggle = false): Promise<void> => {
   if (playerIndex == -1 && filteredList.length) playerIndex = 0
   let nextIndex = playerIndex
 
-  let togglePlayMethod = settingState.setting['player.togglePlayMethod']
+  let togglePlayMethod = currentListId === LIST_IDS.HEART ? 'listLoop' : settingState.setting['player.togglePlayMethod']
   if (!isAutoToggle) {
     switch (togglePlayMethod) {
       case 'list':
@@ -543,7 +545,7 @@ export const playPrev = async(isAutoToggle = false): Promise<void> => {
   if (!currentListId) return handleToggleStop()
   const currentList = getList(currentListId)
 
-  const playedList = playerState.playedList
+  const playedList = currentListId === LIST_IDS.HEART ? [] : playerState.playedList
   if (playedList.length) {
     let currentId: string
     if (playMusicInfo.isTempPlay) {
@@ -584,7 +586,7 @@ export const playPrev = async(isAutoToggle = false): Promise<void> => {
   if (playerIndex == -1 && filteredList.length) playerIndex = 0
   let nextIndex = playerIndex
   if (!playMusicInfo.isTempPlay) {
-    let togglePlayMethod = settingState.setting['player.togglePlayMethod']
+    let togglePlayMethod = currentListId === LIST_IDS.HEART ? 'listLoop' : settingState.setting['player.togglePlayMethod']
     if (!isAutoToggle) {
       switch (togglePlayMethod) {
         case 'list':

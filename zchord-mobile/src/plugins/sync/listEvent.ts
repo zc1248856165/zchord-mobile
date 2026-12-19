@@ -72,7 +72,7 @@ export const registerListActionEvent = (sendListAction: (action: LX.Sync.List.Ac
     await sendListAction({ action: 'list_music_remove', data: { listId, ids } })
   }
   const list_music_update = async(musicInfos: LX.List.ListActionMusicUpdate, isRemote: boolean = false) => {
-    musicInfos = musicInfos.filter(item => item.id != LIST_IDS.TEMP)
+    musicInfos = musicInfos.filter(item => item.id != LIST_IDS.TEMP && item.id !== LIST_IDS.HEART)
     if (isRemote || !musicInfos.length) return
     await sendListAction({ action: 'list_music_update', data: musicInfos })
   }

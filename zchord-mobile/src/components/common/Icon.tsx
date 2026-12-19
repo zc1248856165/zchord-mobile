@@ -3,7 +3,7 @@ import icoMoonConfig from '@/resources/fonts/selection.json'
 import { scaleSizeW } from '@/utils/pixelRatio'
 import { memo, type ComponentProps } from 'react'
 import { useTextShadow, useTheme } from '@/store/theme/hook'
-import { StyleSheet, type StyleProp, type TextStyle } from 'react-native'
+import { View, StyleSheet, type StyleProp, type TextStyle } from 'react-native'
 
 // import IconAntDesign from 'react-native-vector-icons/AntDesign'
 // import IconEntypo from 'react-native-vector-icons/Entypo'
@@ -41,6 +41,10 @@ export const Icon = memo(({ size = 15, rawSize, color, style, ...props }: IconPr
     textShadowOffset: { width: 0.2, height: 0.2 },
     textShadowRadius: 2,
   }, style) : style
+  if (props.name === 'track-list' || props.name === 'track-note') {
+    return <TrackIcon size={rawSize ?? scaleSizeW(size)} color={color} list={props.name === 'track-list'} />
+  }
+  if (props.name === 'pulse') return <Pulse size={rawSize ?? scaleSizeW(size)} color={color} />
   return (
     <IcoMoon
       size={rawSize ?? scaleSizeW(size)}
@@ -77,4 +81,42 @@ export {
   // IconOcticons,
   // IconZocial,
   // IconSimpleLineIcons,
+}
+
+// The pulse crosses the heart's outline and extends beyond both sides.
+function Pulse({ size, color }: Pick<IconProps, 'color'> & { size: number }) {
+  const segments = [[-0.04, 0.52, 0.31, 0.52], [0.31, 0.52, 0.41, 0.32], [0.41, 0.32, 0.55, 0.66],
+    [0.55, 0.66, 0.65, 0.46], [0.65, 0.46, 1.04, 0.46]]
+  return <View pointerEvents="none" style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+    <Icon name="love" rawSize={size * 0.9} color={color} />
+    {segments.map(([x, y, endX, endY], index) => {
+      const width = size * Math.hypot(endX - x, endY - y) + 1
+      const height = size * 0.07
+      return <View key={index} style={{
+        position: 'absolute',
+        backgroundColor: typeof color === 'number' ? undefined : color,
+        width,
+        height,
+        borderRadius: height,
+        left: (x + endX) * size / 2 - width / 2,
+        top: (y + endY) * size / 2 - height / 2,
+        transform: [{ rotate: Math.atan2(endY - y, endX - x) + 'rad' }],
+      }} />
+    })}
+  </View>
+}
+
+function TrackIcon({ size, color, list }: Pick<IconProps, 'color'> & { size: number, list: boolean }) {
+  const backgroundColor = typeof color === 'number' ? undefined : color
+  const stroke = { backgroundColor, borderRadius: size * 0.08 }
+  const note = list ? size * 0.65 : size
+  return <View pointerEvents="none" style={{ width: size, height: size }}>
+    {list && [0.14, 0.42, 0.7].map((top, i) => <View key={top}
+      style={[stroke, { position: 'absolute', top: size * top, width: size * (i === 0 ? 0.84 : 0.45 - 0.1 * i), height: size * 0.09 }]} />)}
+    <View style={{ position: 'absolute', bottom: 0, right: 0, width: note, height: note }}>
+      <View style={[stroke, { position: 'absolute', top: '13%', left: '38%', height: '65%', width: '13%' }]} />
+      <View style={[stroke, { position: 'absolute', left: '38%', top: '8%', height: '16%', width: '48%', transform: [{ rotate: '-12deg' }] }]} />
+      <View style={{ backgroundColor, position: 'absolute', left: '4%', bottom: '6%', width: '47%', height: '35%', borderRadius: note * 0.21, transform: [{ rotate: '-18deg' }] }} />
+    </View>
+  </View>
 }

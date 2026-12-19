@@ -1,5 +1,7 @@
 import { memo } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
+import { setNavActiveId } from '@/core/common'
+import { useNavActiveId } from '@/store/common/hook'
 import { useKeyboard } from '@/utils/hooks'
 import { useMobileColors } from '@/components/MobileDesign'
 import { useSettingValue } from '@/store/setting/hook'
@@ -22,7 +24,8 @@ export default memo(({ isHome = false }: { isHome?: boolean }) => {
   const autoHidePlayBar = useSettingValue('common.autoHidePlayBar')
   const music = usePlayerMusicInfo()
   const t = useI18n()
-  if (autoHidePlayBar && keyboardShown) return null
+  const active = useNavActiveId()
+  if ((isHome && active === 'nav_heart') || (autoHidePlayBar && keyboardShown)) return null
 
   const showPlayer = () => {
     const screen = isHome ? commonState.componentIds.home : commonState.componentIds.songlistDetail
@@ -30,7 +33,8 @@ export default memo(({ isHome = false }: { isHome?: boolean }) => {
   }
   const locateTrack = () => {
     const listId = playerState.playMusicInfo.listId
-    if (listId && listId !== LIST_IDS.DOWNLOAD) global.app_event.jumpListPosition()
+    if (listId === LIST_IDS.HEART) setNavActiveId('nav_heart')
+    else if (listId && listId !== LIST_IDS.DOWNLOAD) global.app_event.jumpListPosition()
   }
 
   return <View style={[styles.container, { backgroundColor: colors.panel, borderColor: colors.line }]}>

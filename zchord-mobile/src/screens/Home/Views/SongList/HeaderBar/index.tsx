@@ -41,12 +41,11 @@ export default function HeaderBar({ source, sources, onChoose, onSearch, back }:
       {back && <Pressable onPress={back} accessibilityRole="button" accessibilityLabel={t('back')} style={[styles.icon, styles.back]}>
         <Icon name="chevron-left" size={17} color={colors.muted} />
       </Pressable>}
-      <Text accessibilityRole="header" numberOfLines={1} size={back ? 19 : 25} style={styles.title}>
-        {t(back ? 'mobile_more_playlists' : 'nav_songlist')}
-      </Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={t('playlist_search')} style={styles.icon}
-        onPress={onSearch} onLongPress={() => { toast(t('playlist_search')) }}>
-        <Icon name="search-2" size={21} color={colors.text} />
+      {back && <Text accessibilityRole="header" numberOfLines={1} size={19} style={styles.title}>{t('mobile_more_playlists')}</Text>}
+      <Pressable accessibilityRole="button" accessibilityLabel={t('search_combined')} onPress={onSearch}
+        style={back ? styles.icon : [styles.search, { borderColor: colors.line, backgroundColor: colors.panel }]}>
+        <Icon name="search-2" size={back ? 21 : 17} color={back ? colors.text : colors.muted} />
+        {!back && <Text size={13} style={{ flex: 1 }} numberOfLines={1} color={colors.muted}>{t('search_combined')}</Text>}
       </Pressable>
       {!back && <Pressable accessibilityRole="button" accessibilityLabel={t('playlist_import')} style={styles.icon}
         onPress={() => { setImporting(true) }} onLongPress={() => { toast(t('playlist_import')) }}>
@@ -91,6 +90,7 @@ export function TagTabs({ tags, selected, onTag, retry, wrap }: {
 
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', minHeight: 54, paddingLeft: 16, paddingRight: 7 },
+  search: { flex: 1, height: 44, marginVertical: 6, marginRight: 4, borderRadius: 14, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 13 },
   title: { flex: 1, fontWeight: '800' },
   icon: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
   importIcon: { width: 24, height: 20 },

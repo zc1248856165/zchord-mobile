@@ -1,18 +1,18 @@
+import type { SearchType } from '@/store/search/state'
 import Text from '@/components/common/Text'
 import { useI18n } from '@/lang'
 import { useSettingValue } from '@/store/setting/hook'
 import { useMobileColors } from '@/components/MobileDesign'
-import { useEffect, useRef } from 'react'
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import songlistState from '@/store/songlist/state'
 import { categoryGroups, languageTags } from '../../SongList/recommendations'
 import HistorySearch from './HistorySearch'
-import HotSearch, { type HotSearchType } from './HotSearch'
+import HotSearch from './HotSearch'
 
 interface BlankViewProps {
   playlistSource?: LX.OnlineSource
   hotSource?: LX.OnlineSource
-  onSearch: (keyword: string) => void
+  onSearch: (keyword: string, type?: SearchType) => void
 }
 
 function suggestions(source: LX.OnlineSource) {
@@ -27,7 +27,6 @@ function suggestions(source: LX.OnlineSource) {
 }
 
 export default function BlankView({ playlistSource, hotSource, onSearch }: BlankViewProps) {
-  const hotSearchRef = useRef<HotSearchType>(null)
   const showHot = useSettingValue('search.isShowHotSearch')
   const showHistory = useSettingValue('search.isShowHistorySearch')
   const t = useI18n()
@@ -35,13 +34,9 @@ export default function BlankView({ playlistSource, hotSource, onSearch }: Blank
   const keywords = showHot && playlistSource ? suggestions(playlistSource) : []
   const showHotSongs = showHot && !playlistSource && hotSource
 
-  useEffect(() => {
-    if (showHotSongs) hotSearchRef.current?.show(showHotSongs)
-  }, [showHotSongs])
-
   return <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-    {showHotSongs && <HotSearch ref={hotSearchRef} onSearch={onSearch} />}
-    {showHistory && <HistorySearch type={playlistSource ? 'songlist' : 'music'} onSearch={onSearch} />}
+    {showHistory && <HistorySearch onSearch={onSearch} />}
+    {showHotSongs && <HotSearch source={showHotSongs} onSearch={onSearch} />}
     {!!keywords.length && <View style={styles.suggestions}>
       <Text size={16} style={styles.title}>{t('playlist_suggestions')}</Text>
       <View style={styles.tags}>

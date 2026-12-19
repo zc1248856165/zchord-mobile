@@ -4,7 +4,8 @@ import { useI18n } from '@/lang'
 import { Icon } from '@/components/common/Icon'
 import Text from '@/components/common/Text'
 import { useTrackDownloaded } from '@/core/trackDownloadRecords'
-import { Artwork, useMobileColors } from './index'
+import { useMobileColors } from './index'
+import TrackArtwork from './TrackArtwork'
 
 function qualityName(track: LX.Music.MusicInfo) {
   if (track.source === 'local') return track.meta.ext?.toUpperCase()
@@ -50,7 +51,7 @@ export default memo(function TrackRow({ track, width, height, detail, interval, 
               {checked && <View style={[styles.tick, { borderColor: colors.background }]} />}
             </View>
           : rank != null && <Text style={styles.rank} size={12} color={rank <= 3 ? colors.blue : colors.weak}>{String(rank).padStart(2, '0')}</Text>}
-        <Artwork url={track.meta.picUrl} icon={active ? 'play' : 'album'} size={Math.min(40, height - 12)} />
+        <TrackArtwork track={track} icon={active ? 'play' : 'album'} size={Math.min(40, height - 12)} />
         <View style={styles.copy}>
           <Text size={14} style={styles.title} color={active && !selecting ? colors.positive : colors.text} numberOfLines={1}>{track.name}</Text>
           <View style={styles.details}>

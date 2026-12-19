@@ -1,98 +1,36 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { ScrollView, View } from 'react-native'
-import { type Source, type InitState } from '@/store/hotSearch/state'
-import Button from '@/components/common/Button'
+import { useEffect, useState } from 'react'
+import { Pressable, StyleSheet, View } from 'react-native'
+import type { Source } from '@/store/hotSearch/state'
 import { getList } from '@/core/hotSearch'
 import Text from '@/components/common/Text'
-import { createStyle } from '@/utils/tools'
-import { useTheme } from '@/store/theme/hook'
+import { useMobileColors } from '@/components/MobileDesign'
 import { useI18n } from '@/lang'
 
-
-interface ListProps {
-  onSearch: (keyword: string) => void
-}
-export interface HotSearchType {
-  show: (source: Source) => void
-}
-
-
-export type List = NonNullable<InitState['sourceList'][keyof InitState['sourceList']]>
-
-const ListItem = ({ keyword, onSearch }: {
-  keyword: string
-  onSearch: (keyword: string) => void
-}) => {
-  const theme = useTheme()
-  return (
-    <Button style={{ ...styles.button, backgroundColor: theme['c-button-background'] }} onPress={() => { onSearch(keyword) }}>
-      <Text color={theme['c-button-font']} size={13}>{keyword}</Text>
-    </Button>
-  )
-}
-
-export default forwardRef<HotSearchType, ListProps>((props, ref) => {
-  // const [listType, setListType] = useState<SearchState['searchType']>('music')
-  // const listRef = useRef<MusicListType>(null)
-  const [list, setList] = useState<List>([])
+export default function HotSearch({ source, onSearch }: { source: Source, onSearch: (keyword: string) => void }) {
+  const [list, setList] = useState<string[]>([])
   const t = useI18n()
-  // const theme = useTheme()
-
-  const isUnmountedRef = useRef(false)
+  const colors = useMobileColors()
   useEffect(() => {
-    isUnmountedRef.current = false
-    return () => {
-      isUnmountedRef.current = true
-    }
-  }, [])
+    let active = true
+    setList([])
+    void getList(source).then(items => { if (active) setList(items) }).catch(() => {})
+    return () => { active = false }
+  }, [source])
 
-  useImperativeHandle(ref, () => ({
-    show(source) {
-      void getList(source).then((list) => {
-        if (isUnmountedRef.current) return
-        setList(list)
-      })
-    },
-  }), [])
+  if (!list.length) return null
+  return <View>
+    <Text style={styles.title} size={16}>{t('search_hot_search')}</Text>
+    <View style={styles.list}>
+      {list.map((keyword, index) => <Pressable accessibilityRole="button" key={keyword} onPress={() => { onSearch(keyword) }}
+        style={[styles.button, { backgroundColor: colors.panel }]}>
+        <Text numberOfLines={1} color={index < 3 ? colors.blue : colors.text} size={13}>{keyword}</Text>
+      </Pressable>)}
+    </View>
+  </View>
+}
 
-  return (
-    list.length
-      ? (
-          <ScrollView>
-            <Text style={styles.title} size={16}>{t('search_hot_search')}</Text>
-            <View style={styles.list}>
-              {
-                list.map(keyword => <ListItem keyword={keyword} key={keyword} onSearch={props.onSearch} />)
-              }
-            </View>
-          </ScrollView>
-        )
-      : null
-  )
-})
-
-
-const styles = createStyle({
-  title: {
-    // paddingLeft: 15,
-    paddingTop: 15,
-    // paddingBottom: 10,
-  },
-  list: {
-    // paddingLeft: 15,
-    // paddingRight: 15,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    // paddingBottom: 15,
-  },
-  button: {
-    textAlign: 'center',
-    paddingLeft: 10,
-    paddingRight: 10,
-    paddingTop: 5,
-    paddingBottom: 5,
-    borderRadius: 4,
-    marginRight: 10,
-    marginTop: 8,
-  },
+const styles = StyleSheet.create({
+  title: { marginTop: 22, fontWeight: '600', marginBottom: 12 },
+  list: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  button: { paddingHorizontal: 14, minHeight: 34, borderRadius: 18, justifyContent: 'center', maxWidth: '100%' },
 })

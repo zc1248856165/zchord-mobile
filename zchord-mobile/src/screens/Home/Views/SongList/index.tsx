@@ -30,7 +30,7 @@ export default function SongList() {
   }, [])
 
   useBackHandler(useCallback(() => {
-    if (commonState.navActiveId !== 'nav_songlist' || Object.keys(commonState.componentIds).length !== 1) return false
+    if (commonState.navActiveId !== 'nav_search' || Object.keys(commonState.componentIds).length !== 1) return false
     if (searching) setSearching(false)
     else if (more) setMore(false)
     else return false
@@ -50,7 +50,7 @@ export default function SongList() {
         onSearch={() => { setSearching(true) }} back={more ? () => { setMore(false) } : undefined} />
       <Browse key={source} source={source} more={more} onMore={() => { setMore(true) }} />
     </View>
-    {searching && <Search playlist={{ source, onBack: () => { setSearching(false) } }} />}
+    {searching && <Search source={source} onBack={() => { setSearching(false) }} />}
   </View>
 }
 

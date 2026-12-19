@@ -11,6 +11,7 @@ export const LIST_IDS = {
   DEFAULT: 'default',
   LOVE: 'love',
   TEMP: 'temp',
+  HEART: 'zchord_heart',
   DOWNLOAD: 'download',
   PLAY_LATER: null,
 } as const
@@ -40,7 +41,7 @@ export enum NAV_SHEAR_NATIVE_IDS {
 export const storageDataPrefix = {
   setting: '@setting_v1',
   userList: '@user_list',
-  viewPrevState: '@view_prev_state',
+  viewPrevState: '@view_prev_state_v2',
 
   list: '@list__',
   listScrollPosition: '@list_scroll_position',
@@ -60,6 +61,7 @@ export const storageDataPrefix = {
   notificationTipEnable: '@notification_tip_enable',
   ignoringBatteryOptimizationTipEnable: '@ignoring_battery_optimization_tip_enable',
 
+  combinedSearchHistory: '@search_history_typed',
   searchHistoryList: '@search_history_list',
   listUpdateInfo: '@list_update_info',
   ignoreVersion: '@ignore_version',
@@ -99,8 +101,8 @@ export const APP_PROVIDER_NAME = 'cn.zichord.music.provider'
 
 
 export const NAV_MENUS = [
+  { id: 'nav_heart', icon: 'pulse' },
   { id: 'nav_search', icon: 'search-2' },
-  { id: 'nav_songlist', icon: 'album' },
   { id: 'nav_top', icon: 'leaderboard' },
   { id: 'nav_love', icon: 'love' },
   // { id: 'download', icon: 'download-2' },
@@ -142,7 +144,7 @@ export const DEFAULT_SETTING = {
   },
 
   viewPrevState: {
-    id: 'nav_search' as NAV_ID_Type,
+    id: 'nav_heart' as NAV_ID_Type,
     // query: {},
   },
 }

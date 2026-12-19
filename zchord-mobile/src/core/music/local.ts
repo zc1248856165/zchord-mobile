@@ -14,7 +14,8 @@ import {
   getPlaybackSources,
 } from './utils'
 import { getLocalFilePath } from '@/utils/music'
-import { readLyric, readPic } from '@/utils/localMediaMetadata'
+import { readLyric } from '@/utils/localMediaMetadata'
+import { getLocalArtwork } from './localArtwork'
 import { stat } from '@/utils/fs'
 
 const getOtherSourceByLocal = async<T>(
@@ -110,15 +111,7 @@ export const getPicUrl = async({ musicInfo, listId, isRefresh, skipFilePic, onTo
   skipFilePic?: boolean
   onToggleSource?: (musicInfo?: LX.Music.MusicInfoOnline) => void
 }): Promise<string> => {
-  if (!isRefresh && !skipFilePic) {
-    let pic = await readPic(musicInfo.meta.filePath).catch(() => null)
-    if (pic) {
-      if (pic.startsWith('/')) pic = `file://${pic}`
-      return pic
-    }
-
-    if (musicInfo.meta.picUrl) return musicInfo.meta.picUrl
-  }
+  if (!isRefresh && !skipFilePic) return getLocalArtwork(musicInfo, true)
 
   try {
     return await getOnlineOtherSourcePicByLocal(musicInfo).then(({ url }) => {

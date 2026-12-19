@@ -143,6 +143,12 @@ declare global {
        */
       'player.playbackRate': number
 
+      /** 心动模式中收藏和歌单以外的歌曲占比 */
+      'player.heartRecommendationPercent': number
+
+      /** 发现新歌中常听相关歌曲占整个队列的百分比 */
+      'player.discoverRelatedPercent': number
+
       /**
        * 缓存大小设置 unit MiB
        */

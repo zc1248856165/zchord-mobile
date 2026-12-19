@@ -73,7 +73,7 @@ const Header = () => {
   const drawerLayoutPosition = useSettingValue('common.drawerLayoutPosition')
   const id = useNavActiveId()
   const statusBarHeight = useStatusbarHeight()
-  if (id === 'nav_songlist') return <View style={{ height: statusBarHeight }} />
+  if (id === 'nav_search' || id === 'nav_heart') return <View style={{ height: statusBarHeight }} />
 
   return (
     <>

@@ -1,4 +1,5 @@
 import { DEFAULT_THEME_ID, LIGHT_THEME_ID } from '@/theme/themes/defaults'
+import { DEFAULT_DISCOVER_RELATED, DEFAULT_RECOMMEND_PERCENT } from './heart'
 
 const defaultSetting: LX.AppSetting = {
   version: '2.2',
@@ -26,6 +27,8 @@ const defaultSetting: LX.AppSetting = {
   'player.isSavePlayTime': false,
   'player.volume': 1,
   'player.playbackRate': 1,
+  'player.heartRecommendationPercent': DEFAULT_RECOMMEND_PERCENT,
+  'player.discoverRelatedPercent': DEFAULT_DISCOVER_RELATED,
   'player.cacheSize': '1024',
   'player.timeoutExit': '',
   'player.timeoutExitPlayed': true,

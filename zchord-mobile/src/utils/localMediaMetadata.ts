@@ -10,7 +10,7 @@ export {
   writeLyric,
 } from 'react-native-local-media-metadata'
 
-let cleared = false
+let clearing: Promise<void> | undefined
 const picCachePath = temporaryDirectoryPath + '/local-media-metadata'
 
 export const scanAudioFiles = async(dirPath: string) => {
@@ -22,13 +22,10 @@ export const scanAudioFiles = async(dirPath: string) => {
   }).map(file => file)
 }
 
-const clearPicCache = async() => {
-  await unlink(picCachePath)
-  cleared = true
-}
-
 export const readPic = async(dirPath: string): Promise<string> => {
-  if (!cleared) await clearPicCache()
+  // Multiple rows can request embedded pictures on the first render.
+  clearing ??= unlink(picCachePath).then(() => {}).catch(() => {})
+  await clearing
   return _readPic(dirPath, picCachePath)
 }
 
