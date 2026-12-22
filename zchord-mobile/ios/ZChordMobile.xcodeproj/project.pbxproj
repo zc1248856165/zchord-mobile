@@ -9,11 +9,35 @@
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* ZChordMobileTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* ZChordMobileTests.m */; };
 		0C80B921A6F3F58F76C31292 /* libPods-ZChordMobile.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-ZChordMobile.a */; };
+		0FE19433FA9ACF2DE6637F33 /* ZCCacheModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 4AE8AA8AF7186A80964980D1 /* ZCCacheModule.m */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		20EC15A09CE9FF9149A0BA4B /* ZCUtilsModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 56E1C56A95F426640FFAC34B /* ZCUtilsModule.m */; };
+		266437FD29CEC35918DA30B9 /* ZCUserApiModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5706FA7BE2E4CEACF3953C70 /* ZCUserApiModule.m */; };
+		30CE060B0DFDA9C125E238F1 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 190282811EFCCC1EA6DEED3E /* CoreMedia.framework */; };
+		3526F44E66C658EF874FFED7 /* ZCPlayerCache.m in Sources */ = {isa = PBXBuildFile; fileRef = 5324CF9CB313E5D40579DAF6 /* ZCPlayerCache.m */; };
+		3570CF3C542E27DBFFF46F3E /* icomoon.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 09B96509B5AC51E22F4D10A5 /* icomoon.ttf */; };
+		396E8CAF6933E604B5C6905E /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5993B8C799D9F7B88941E787 /* AudioToolbox.framework */; };
+		3BDDDA5B18AF36E16BBDBF84 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2161358435508918C8A47A81 /* Security.framework */; };
+		463A02D09DF12D1ADE2FAF50 /* ZCPlayer.m in Sources */ = {isa = PBXBuildFile; fileRef = C348973265098E8A7D9A403F /* ZCPlayer.m */; };
+		4725CE93999EB54F94B88E63 /* ZCUserApiTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 172D2CED05D78C3F30C9B981 /* ZCUserApiTests.m */; };
+		4A141126052498019128736C /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BF5F7563A0450A4EBC9F0A49 /* AVFoundation.framework */; };
+		5EE2D5B008BAF0A323939C13 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 51071D78FABBA024B2A2C656 /* ImageIO.framework */; };
+		6434BFB2F5E52A21F8A787E8 /* user-api-preload.js in Resources */ = {isa = PBXBuildFile; fileRef = 785BC06194924141D29D5898 /* user-api-preload.js */; };
+		6B50A46969AF8767B6C5B5CE /* ZCFilePicker.m in Sources */ = {isa = PBXBuildFile; fileRef = 649879BEDE5C6E53745B7567 /* ZCFilePicker.m */; };
 		7699B88040F8A987B510C191 /* libPods-ZChordMobile-ZChordMobileTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-ZChordMobile-ZChordMobileTests.a */; };
+		79555EF539E78AC1C8FBC3B6 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B852DF795D718C17301275FC /* QuartzCore.framework */; };
+		7FA8F57B71CFEA75E96D3D1F /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ED297162215061F000B7C4FE /* JavaScriptCore.framework */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		87D7B9D5F4A7D16DF648EF19 /* ZCAudioTags.m in Sources */ = {isa = PBXBuildFile; fileRef = C382BA77D26CD8431E7706F1 /* ZCAudioTags.m */; };
+		8C29452CA9C13C9DDB7A6EE9 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D64A4F483DE4F798B94679B8 /* UniformTypeIdentifiers.framework */; };
+		9AB8CA7F9C33B7483820689D /* ZCLyricModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 79AD3102F4F4AFBBFE31F910 /* ZCLyricModule.m */; };
+		A8CD7A325C00C9442F523E7E /* ZCLocalMediaMetadata.m in Sources */ = {isa = PBXBuildFile; fileRef = 7ED9A9F4864CEEA614C72C7D /* ZCLocalMediaMetadata.m */; };
+		B7BBCFBC1D88BE810E8E8EAF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E96EDBCD76E0473AA4EDCE65 /* PrivacyInfo.xcprivacy */; };
+		D96B4AEED767A9F306E4ECFA /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC3DCAAF8F919CA0C15CD8C9 /* MediaPlayer.framework */; };
+		E926E9D05D9E0D4D44FD9F6E /* ZCCryptoModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 80E4E85A6A963BEF1B24D572 /* ZCCryptoModule.m */; };
+		EE9E07BB7976901698188B6C /* ZCCrypto.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCC964E1EE9F1CADA8B33D0 /* ZCCrypto.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -30,20 +54,48 @@
 		00E356EE1AD99517003FC87E /* ZChordMobileTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZChordMobileTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* ZChordMobileTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ZChordMobileTests.m; sourceTree = "<group>"; };
+		09B96509B5AC51E22F4D10A5 /* icomoon.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = icomoon.ttf; path = ../src/resources/fonts/icomoon.ttf; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* ZChordMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZChordMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = ZChordMobile/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = ZChordMobile/AppDelegate.mm; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = ZChordMobile/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = ZChordMobile/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = ZChordMobile/main.m; sourceTree = "<group>"; };
+		172D2CED05D78C3F30C9B981 /* ZCUserApiTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCUserApiTests.m; path = ZCUserApiTests.m; sourceTree = "<group>"; };
+		190282811EFCCC1EA6DEED3E /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-ZChordMobile-ZChordMobileTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ZChordMobile-ZChordMobileTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2161358435508918C8A47A81 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 		3B4392A12AC88292D35C810B /* Pods-ZChordMobile.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZChordMobile.debug.xcconfig"; path = "Target Support Files/Pods-ZChordMobile/Pods-ZChordMobile.debug.xcconfig"; sourceTree = "<group>"; };
+		4AE8AA8AF7186A80964980D1 /* ZCCacheModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCCacheModule.m; path = ZChordMobile/ZCCacheModule.m; sourceTree = "<group>"; };
+		51071D78FABBA024B2A2C656 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		5324CF9CB313E5D40579DAF6 /* ZCPlayerCache.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCPlayerCache.m; path = ZChordMobile/ZCPlayerCache.m; sourceTree = "<group>"; };
+		56E1C56A95F426640FFAC34B /* ZCUtilsModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCUtilsModule.m; path = ZChordMobile/ZCUtilsModule.m; sourceTree = "<group>"; };
+		5706FA7BE2E4CEACF3953C70 /* ZCUserApiModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCUserApiModule.m; path = ZChordMobile/ZCUserApiModule.m; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-ZChordMobile.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZChordMobile.release.xcconfig"; path = "Target Support Files/Pods-ZChordMobile/Pods-ZChordMobile.release.xcconfig"; sourceTree = "<group>"; };
+		5993B8C799D9F7B88941E787 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		5B7EB9410499542E8C5724F5 /* Pods-ZChordMobile-ZChordMobileTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZChordMobile-ZChordMobileTests.debug.xcconfig"; path = "Target Support Files/Pods-ZChordMobile-ZChordMobileTests/Pods-ZChordMobile-ZChordMobileTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-ZChordMobile.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ZChordMobile.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		649879BEDE5C6E53745B7567 /* ZCFilePicker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCFilePicker.m; path = ZChordMobile/ZCFilePicker.m; sourceTree = "<group>"; };
+		785BC06194924141D29D5898 /* user-api-preload.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "user-api-preload.js"; path = "../android/app/src/main/assets/script/user-api-preload.js"; sourceTree = "<group>"; };
+		79AD3102F4F4AFBBFE31F910 /* ZCLyricModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCLyricModule.m; path = ZChordMobile/ZCLyricModule.m; sourceTree = "<group>"; };
+		7ED9A9F4864CEEA614C72C7D /* ZCLocalMediaMetadata.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCLocalMediaMetadata.m; path = ZChordMobile/ZCLocalMediaMetadata.m; sourceTree = "<group>"; };
+		80E4E85A6A963BEF1B24D572 /* ZCCryptoModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCCryptoModule.m; path = ZChordMobile/ZCCryptoModule.m; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = ZChordMobile/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-ZChordMobile-ZChordMobileTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZChordMobile-ZChordMobileTests.release.xcconfig"; path = "Target Support Files/Pods-ZChordMobile-ZChordMobileTests/Pods-ZChordMobile-ZChordMobileTests.release.xcconfig"; sourceTree = "<group>"; };
+		9BCC964E1EE9F1CADA8B33D0 /* ZCCrypto.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCCrypto.m; path = ZChordMobile/ZCCrypto.m; sourceTree = "<group>"; };
+		B852DF795D718C17301275FC /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		BF5F7563A0450A4EBC9F0A49 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		C348973265098E8A7D9A403F /* ZCPlayer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCPlayer.m; path = ZChordMobile/ZCPlayer.m; sourceTree = "<group>"; };
+		C382BA77D26CD8431E7706F1 /* ZCAudioTags.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ZCAudioTags.m; path = ZChordMobile/ZCAudioTags.m; sourceTree = "<group>"; };
+		D64A4F483DE4F798B94679B8 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
+		DA62F0CF9F5E9A2EBC3B4B54 /* ZCFilePicker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = ZCFilePicker.h; path = ZChordMobile/ZCFilePicker.h; sourceTree = "<group>"; };
+		DE1873955E6D6B1642E0AF65 /* ZCUserApiModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = ZCUserApiModule.h; path = ZChordMobile/ZCUserApiModule.h; sourceTree = "<group>"; };
+		E96EDBCD76E0473AA4EDCE65 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = ZChordMobile/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		EC2967810269D75D684C86E6 /* ZCAudioTags.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = ZCAudioTags.h; path = ZChordMobile/ZCAudioTags.h; sourceTree = "<group>"; };
+		EC3DCAAF8F919CA0C15CD8C9 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F494B329B6F006F8E69E68CA /* ZCCrypto.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = ZCCrypto.h; path = ZChordMobile/ZCCrypto.h; sourceTree = "<group>"; };
+		FC7D1FE119E1E31903CB20C9 /* ZCPlayerCache.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = ZCPlayerCache.h; path = ZChordMobile/ZCPlayerCache.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -60,6 +112,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				0C80B921A6F3F58F76C31292 /* libPods-ZChordMobile.a in Frameworks */,
+				396E8CAF6933E604B5C6905E /* AudioToolbox.framework in Frameworks */,
+				4A141126052498019128736C /* AVFoundation.framework in Frameworks */,
+				30CE060B0DFDA9C125E238F1 /* CoreMedia.framework in Frameworks */,
+				5EE2D5B008BAF0A323939C13 /* ImageIO.framework in Frameworks */,
+				7FA8F57B71CFEA75E96D3D1F /* JavaScriptCore.framework in Frameworks */,
+				D96B4AEED767A9F306E4ECFA /* MediaPlayer.framework in Frameworks */,
+				79555EF539E78AC1C8FBC3B6 /* QuartzCore.framework in Frameworks */,
+				3BDDDA5B18AF36E16BBDBF84 /* Security.framework in Frameworks */,
+				8C29452CA9C13C9DDB7A6EE9 /* UniformTypeIdentifiers.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -70,6 +131,7 @@
 			isa = PBXGroup;
 			children = (
 				00E356F21AD99517003FC87E /* ZChordMobileTests.m */,
+				172D2CED05D78C3F30C9B981 /* ZCUserApiTests.m */,
 				00E356F01AD99517003FC87E /* Supporting Files */,
 			);
 			path = ZChordMobileTests;
@@ -88,6 +150,25 @@
 			children = (
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
+				EC2967810269D75D684C86E6 /* ZCAudioTags.h */,
+				C382BA77D26CD8431E7706F1 /* ZCAudioTags.m */,
+				4AE8AA8AF7186A80964980D1 /* ZCCacheModule.m */,
+				F494B329B6F006F8E69E68CA /* ZCCrypto.h */,
+				9BCC964E1EE9F1CADA8B33D0 /* ZCCrypto.m */,
+				80E4E85A6A963BEF1B24D572 /* ZCCryptoModule.m */,
+				DA62F0CF9F5E9A2EBC3B4B54 /* ZCFilePicker.h */,
+				649879BEDE5C6E53745B7567 /* ZCFilePicker.m */,
+				7ED9A9F4864CEEA614C72C7D /* ZCLocalMediaMetadata.m */,
+				79AD3102F4F4AFBBFE31F910 /* ZCLyricModule.m */,
+				C348973265098E8A7D9A403F /* ZCPlayer.m */,
+				FC7D1FE119E1E31903CB20C9 /* ZCPlayerCache.h */,
+				5324CF9CB313E5D40579DAF6 /* ZCPlayerCache.m */,
+				DE1873955E6D6B1642E0AF65 /* ZCUserApiModule.h */,
+				5706FA7BE2E4CEACF3953C70 /* ZCUserApiModule.m */,
+				56E1C56A95F426640FFAC34B /* ZCUtilsModule.m */,
+				09B96509B5AC51E22F4D10A5 /* icomoon.ttf */,
+				785BC06194924141D29D5898 /* user-api-preload.js */,
+				E96EDBCD76E0473AA4EDCE65 /* PrivacyInfo.xcprivacy */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
@@ -100,6 +181,14 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
+				5993B8C799D9F7B88941E787 /* AudioToolbox.framework */,
+				BF5F7563A0450A4EBC9F0A49 /* AVFoundation.framework */,
+				190282811EFCCC1EA6DEED3E /* CoreMedia.framework */,
+				51071D78FABBA024B2A2C656 /* ImageIO.framework */,
+				EC3DCAAF8F919CA0C15CD8C9 /* MediaPlayer.framework */,
+				B852DF795D718C17301275FC /* QuartzCore.framework */,
+				2161358435508918C8A47A81 /* Security.framework */,
+				D64A4F483DE4F798B94679B8 /* UniformTypeIdentifiers.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-ZChordMobile.a */,
 				19F6CBCC0A4E27FBF8BF4A61 /* libPods-ZChordMobile-ZChordMobileTests.a */,
 			);
@@ -243,6 +332,9 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				3570CF3C542E27DBFFF46F3E /* icomoon.ttf in Resources */,
+				6434BFB2F5E52A21F8A787E8 /* user-api-preload.js in Resources */,
+				B7BBCFBC1D88BE810E8E8EAF /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -385,6 +477,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				00E356F31AD99517003FC87E /* ZChordMobileTests.m in Sources */,
+				4725CE93999EB54F94B88E63 /* ZCUserApiTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -393,6 +486,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
+				87D7B9D5F4A7D16DF648EF19 /* ZCAudioTags.m in Sources */,
+				0FE19433FA9ACF2DE6637F33 /* ZCCacheModule.m in Sources */,
+				EE9E07BB7976901698188B6C /* ZCCrypto.m in Sources */,
+				E926E9D05D9E0D4D44FD9F6E /* ZCCryptoModule.m in Sources */,
+				6B50A46969AF8767B6C5B5CE /* ZCFilePicker.m in Sources */,
+				A8CD7A325C00C9442F523E7E /* ZCLocalMediaMetadata.m in Sources */,
+				9AB8CA7F9C33B7483820689D /* ZCLyricModule.m in Sources */,
+				463A02D09DF12D1ADE2FAF50 /* ZCPlayer.m in Sources */,
+				3526F44E66C658EF874FFED7 /* ZCPlayerCache.m in Sources */,
+				266437FD29CEC35918DA30B9 /* ZCUserApiModule.m in Sources */,
+				20EC15A09CE9FF9149A0BA4B /* ZCUtilsModule.m in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -418,7 +522,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = ZChordMobileTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -442,7 +546,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = ZChordMobileTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -482,6 +586,7 @@
 				PRODUCT_NAME = ZChordMobile;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -507,6 +612,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = cn.zichord.music;
 				PRODUCT_NAME = ZChordMobile;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
@@ -544,7 +650,7 @@
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -560,7 +666,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
 					"$(inherited)",
@@ -572,6 +678,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = "$(inherited)";
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -579,7 +686,13 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				USE_HERMES = true;
 			};
 			name = Debug;
 		};
@@ -616,7 +729,7 @@
 				COPY_PHASE_STRIP = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -625,7 +738,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
 					"$(inherited)",
@@ -636,6 +749,7 @@
 					"\"$(inherited)\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_CFLAGS = "$(inherited)";
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -643,7 +757,13 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

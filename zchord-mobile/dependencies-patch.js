@@ -18,6 +18,23 @@ const patchs = [
     'statusResponse.headers.get("X-React-Native-Project-Root") === projectRoot',
     '[projectRoot, encodeURI(projectRoot)].includes(statusResponse.headers.get("X-React-Native-Project-Root"))',
   ],
+  // RNFS 2.20 only emits DownloadResumable when iOS provides resume data. Without
+  // a resume callback our pause/retry queue must get a rejection on every stop.
+  [
+    path.join(rootPath, 'node_modules/react-native-fs/Downloader.m'),
+    '_resumeData = error.userInfo[NSURLSessionDownloadTaskResumeData];',
+    '_resumeData = _params.resumableCallback ? error.userInfo[NSURLSessionDownloadTaskResumeData] : nil;',
+  ],
+  [
+    path.join(rootPath, 'node_modules/react-native-fs/Downloader.m'),
+    'if (resumeData != nil) {',
+    'if (self->_params.resumableCallback && resumeData != nil) {',
+  ],
+  [
+    path.join(rootPath, 'node_modules/react-native-fs/FS.common.js'),
+    'return Promise.reject(e);',
+    'subscriptions.forEach(sub => sub.remove()); return Promise.reject(e);',
+  ],
 ]
 
 ;(async() => {
@@ -26,7 +43,7 @@ const patchs = [
     try {
       const file = (await fs.promises.readFile(filePath)).toString()
       if (file.includes(toStr)) continue
-      if (!file.includes(fromStr)) throw new Error('Expected React Native CLI code was not found')
+      if (!file.includes(fromStr)) throw new Error('Expected dependency code was not found')
       await fs.promises.writeFile(filePath, file.replace(fromStr, toStr))
     } catch (err) {
       console.error(`Patch ${filePath.replace(rootPath, '')} failed: ${err.message}`)

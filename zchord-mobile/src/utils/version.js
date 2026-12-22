@@ -1,7 +1,7 @@
 import { httpGet } from '@/utils/request'
 import { name } from '../../package.json'
 import { downloadFile, stopDownload, temporaryDirectoryPath } from '@/utils/fs'
-import { getSupportedAbis, installApk } from '@/utils/nativeModules/utils'
+import { getSupportedAbis, installApk } from '@/utils/nativeModules/androidActions'
 import { APP_PROVIDER_NAME } from '@/config/constant'
 import { downloadOrigin } from '@/config/zchord'
 

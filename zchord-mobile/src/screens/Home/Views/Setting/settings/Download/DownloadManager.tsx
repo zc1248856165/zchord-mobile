@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Alert, FlatList, Modal, Pressable, StyleSheet, View } from 'react-native'
+import { Alert, FlatList, Pressable, StyleSheet, View } from 'react-native'
+import Modal from '@/components/common/AppModal'
 import { Artwork, MobileButton, useMobileColors } from '@/components/MobileDesign'
 import { Icon } from '@/components/common/Icon'
 import Text from '@/components/common/Text'

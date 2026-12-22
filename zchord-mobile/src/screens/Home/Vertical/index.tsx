@@ -1,4 +1,4 @@
-import { View, TouchableOpacity } from 'react-native'
+import { Platform, View, TouchableOpacity } from 'react-native'
 import Content from './Content'
 import PlayerBar from '@/components/player/PlayerBar'
 import { Icon } from '@/components/common/Icon'
@@ -17,7 +17,7 @@ function Tabs() {
   const { keyboardShown } = useKeyboard()
   if (keyboardShown) return null
   return (
-    <View style={{ flexDirection: 'row', backgroundColor: colors.background, borderTopColor: colors.line, borderTopWidth: 1, paddingTop: 2, paddingBottom: 3 }}>
+    <View style={{ flexDirection: 'row', backgroundColor: Platform.OS === 'ios' ? 'transparent' : colors.background, borderTopColor: colors.line, borderTopWidth: 1, paddingTop: 2, paddingBottom: 3 }}>
       {NAV_MENUS.map(({ id, icon }) => {
         const selected = id === active
         const color = selected ? colors.blue : colors.muted

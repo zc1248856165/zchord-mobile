@@ -3,7 +3,7 @@ import { Image, ScrollView, TouchableOpacity, View } from 'react-native'
 import { useNavActiveId, useStatusbarHeight } from '@/store/common/hook'
 import { useTheme } from '@/store/theme/hook'
 import { Icon } from '@/components/common/Icon'
-import { confirmDialog, createStyle, exitApp as backHome } from '@/utils/tools'
+import { confirmDialog, createStyle, isAndroid, exitApp as backHome } from '@/utils/tools'
 import { NAV_MENUS } from '@/config/constant'
 import type { InitState } from '@/store/common/state'
 // import commonState from '@/store/common/state'
@@ -134,10 +134,10 @@ export default memo(() => {
         </View>
       </ScrollView>
       {
-        showBackBtn ? <MenuItem id="back_home" icon="home" onPress={handlePress} /> : null
+        isAndroid && showBackBtn ? <MenuItem id="back_home" icon="home" onPress={handlePress} /> : null
       }
       {
-        showExitBtn ? <MenuItem id="nav_exit" icon="exit2" onPress={handlePress} /> : null
+        isAndroid && showExitBtn ? <MenuItem id="nav_exit" icon="exit2" onPress={handlePress} /> : null
       }
     </View>
   )

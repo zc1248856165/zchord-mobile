@@ -1,6 +1,7 @@
 // import needle from 'needle'
 // import progress from 'request-progress'
 import BackgroundTimer from 'react-native-background-timer'
+import { Platform } from 'react-native'
 
 const defaultHeaders = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36',
@@ -32,20 +33,20 @@ const handleRequestData = async({
       options.body = formBody.join('&')
       delete options.form
     } else if (options.formData) {
-      headers['Content-Type'] = 'multipart/form-data'
-      const formBody = []
-      for (let [key, value] of Object.entries(options.form)) {
-        let encodedKey = encodeURIComponent(key)
-        let encodedValue = encodeURIComponent(value)
-        formBody.push(`${encodedKey}=${encodedValue}`)
-      }
-      options.body = options.formData
+      // RN generates the multipart boundary. Never pass a script-supplied
+      // { uri } part through to the native file reader.
+      const formBody = new global.FormData()
+      for (const [key, value] of Object.entries(options.formData)) formBody.append(key, String(value))
+      options.body = formBody
       delete options.formData
     } else {
       headers['Content-Type'] = 'application/json'
     }
   }
-  if (headers['Content-Type'] === 'application/json' && options.body) {
+  if (Platform.OS === 'ios' && options.body && typeof options.body === 'object' && !(options.body instanceof global.FormData)) {
+    // iOS accepts a raw { uri } request body as a local file upload.
+    options.body = JSON.stringify(options.body)
+  } else if (headers['Content-Type'] === 'application/json' && options.body) {
     options.body = JSON.stringify(options.body)
   }
 
@@ -73,6 +74,9 @@ const blobToBuffer = (blob) => {
 
 export const fetchData = (url, { timeout = 13_000, ...options }) => {
   // console.log('---start---', url)
+  if (Platform.OS === 'ios' && (typeof url !== 'string' || !/^https?:\/\//i.test(url))) {
+    return { request: Promise.reject(new Error('Only HTTP(S) requests are supported')), abort() {} }
+  }
 
   const controller = new global.AbortController()
   let id = BackgroundTimer.setTimeout(() => {
@@ -107,13 +111,10 @@ export const fetchData = (url, { timeout = 13_000, ...options }) => {
           } catch {}
           return resp
         }
-      }).catch(err => {
-        // console.log(err, err.code, err.message)
-        return Promise.reject(err)
-      }).finally(() => {
-        if (id == null) return
-        BackgroundTimer.clearTimeout(id)
       })
+    }).finally(() => {
+      if (id == null) return
+      BackgroundTimer.clearTimeout(id)
     }),
     abort() {
       controller.abort()

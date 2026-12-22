@@ -33,6 +33,7 @@ export default async(appSetting: LX.AppSetting) => {
   setDislikeInfo(dislike)
   bootLog('User list inited.')
   setNavActiveId(view.id)
-  void unlink(TEMP_FILE_PATH)
+  // Finish cleanup before a cold-start file URL can create another import in this directory.
+  await unlink(TEMP_FILE_PATH).catch(() => {})
   // await initPrevPlayInfo(appSetting).catch(err => log.error(err)) // 初始化上次的歌曲播放信息
 }

@@ -1,5 +1,6 @@
 import { SettingsCard } from '../../components/SettingsCard'
 import { memo } from 'react'
+import { Platform } from 'react-native'
 
 import Section from '../../components/Section'
 import IsShowLyric from './IsShowLyric'
@@ -20,7 +21,7 @@ export default memo(() => {
   const t = useI18n()
 
   return (
-    <Section title={t('setting_lyric_desktop')}>
+    <Section title={t(Platform.OS === 'ios' ? 'setting_lyric_floating' : 'setting_lyric_desktop')}>
       <SettingsCard>
         <IsShowLyric />
         <IsLockLyric />

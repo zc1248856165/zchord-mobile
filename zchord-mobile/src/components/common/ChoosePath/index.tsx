@@ -1,5 +1,5 @@
 import { useState, useRef, forwardRef, useImperativeHandle } from 'react'
-// import { StyleSheet, View, Text, StatusBar, ScrollView } from 'react-native'
+import { Platform } from 'react-native'
 
 // import { useGetter, useDispatch } from '@/store'
 import List, { type ListType } from './List'
@@ -7,7 +7,7 @@ import List, { type ListType } from './List'
 import ConfirmAlert, { type ConfirmAlertType } from '@/components/common/ConfirmAlert'
 import { toast, TEMP_FILE_PATH, checkStoragePermissions, requestStoragePermission, confirmDialog } from '@/utils/tools'
 import { useI18n } from '@/lang'
-import { selectFile, unlink } from '@/utils/fs'
+import { selectFile, selectManagedFolder, unlink } from '@/utils/fs'
 import { useUnmounted } from '@/utils/hooks'
 import settingState from '@/store/setting/state'
 import { log } from '@/utils/log'
@@ -53,15 +53,14 @@ export default forwardRef<ChoosePathType, ChoosePathProps>(({
 
   useImperativeHandle(ref, () => ({
     show(options) {
-      if (!settingState.setting['common.useSystemFileSelector'] || options.dirOnly) {
-        // if (options.isPersist) {
+      if (Platform.OS === 'ios' && options.dirOnly && settingState.setting['common.useSystemFileSelector']) {
+        void selectManagedFolder(options.isPersist).then(dir => {
+          if (dir?.isDirectory && !isUnmounted.current) onConfirm(dir.path)
+        }).catch((error: Error) => {
+          if (!isUnmounted.current) toast(t('open_storage_select_managed_folder_failed_tip', { msg: error.message }), 'long')
+        })
+      } else if (!settingState.setting['common.useSystemFileSelector'] || options.dirOnly) {
         void handleOpenExternalStorage(options)
-        // } else {
-        //   void selectManagedFolder().then((dir) => {
-        //     if (!dir || isUnmounted.current) return
-        //     listRef.current?.show(options.title, dir.path, options.dirOnly, options.filter)
-        //   })
-        // }
       } else {
         void selectFile({
           extTypes: options.filter,

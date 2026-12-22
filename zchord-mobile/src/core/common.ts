@@ -1,5 +1,6 @@
+import { Platform } from 'react-native'
 import { hideDesktopLyric } from './desktopLyric'
-import { exitApp as utilExitApp } from '@/utils/nativeModules/utils'
+import { exitApp as utilExitApp } from '@/utils/nativeModules/androidActions'
 import { destroy as destroyPlayer } from '@/plugins/player/utils'
 import { initSetting as initAppSetting } from '@/config/setting'
 import { setLanguage as applyLanguage } from '@/lang/i18n'
@@ -52,7 +53,7 @@ export const setLanguage = (locale: Parameters<typeof applyLanguage>[0]) => {
 let isDestroying = false
 export const exitApp = (reason: string) => {
   console.log('Handle Exit App, Reason: ' + reason)
-  if (isDestroying) return
+  if (Platform.OS !== 'android' || isDestroying) return
   isDestroying = true
   void Promise.all([
     hideDesktopLyric(),
@@ -104,7 +105,7 @@ export const requestStoragePermission = async() => {
   if (isGranted) return isGranted
 
   const uri = await selectManagedFolder()
-  if (!uri.isDirectory) return false
+  if (!uri?.isDirectory) return false
   await setSelectedManagedFolder(uri.path)
   return true
 }

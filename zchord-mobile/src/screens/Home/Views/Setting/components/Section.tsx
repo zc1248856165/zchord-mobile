@@ -24,7 +24,7 @@ export default function Section({ title, children }: { title: string, children: 
   if (!nav) return <View style={styles.content}><Text size={17} style={styles.embedded}>{title}</Text>{children}</View>
   return <View style={styles.fill}>
     <PageTitle title={title} back={nav.horizontal ? undefined : nav.back} />
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>{children}</ScrollView>
+    <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>{children}</ScrollView>
   </View>
 }
 

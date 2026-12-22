@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import { init as initLyricPlayer, toggleTranslation, toggleRoma, play, pause, stop, setLyric, setPlaybackRate } from '@/core/lyric'
 import { updateSetting } from '@/core/common'
 import { onDesktopLyricPositionChange, showDesktopLyric, onLyricLinePlay, showRemoteLyric } from '@/core/desktopLyric'
@@ -47,7 +48,7 @@ export default async(setting: LX.AppSetting) => {
     })
   })
   onLyricLinePlay(({ text, extendedLyrics }) => {
-    if (!text && !playerState.isPlay) {
+    if (!text && (Platform.OS === 'ios' || !playerState.isPlay)) {
       void updateRemoteLyric()
     } else {
       void updateRemoteLyric(text)

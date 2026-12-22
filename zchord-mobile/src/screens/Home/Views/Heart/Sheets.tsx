@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { FlatList, Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
+import { FlatList, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
+import Modal from '@/components/common/AppModal'
 import Slider from '@react-native-community/slider'
 import { DEFAULT_DISCOVER_RELATED, DEFAULT_RECOMMEND_PERCENT, DISCOVER_OUTSIDE_PERCENT, RECOMMEND_STEP, recommendPercent } from '@/config/heart'
 import { updateSetting } from '@/core/common'

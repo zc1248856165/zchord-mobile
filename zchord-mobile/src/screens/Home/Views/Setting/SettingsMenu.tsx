@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native'
+import { Platform, Pressable, StyleSheet, View } from 'react-native'
 import { useMobileColors } from '@/components/MobileDesign'
 import { Icon } from '@/components/common/Icon'
 import Text from '@/components/common/Text'
@@ -29,7 +29,7 @@ export function MoreSettings({ screen, open }: MenuProps) {
     {extraSettingsGroups.map(({ title, items }) => <View key={title} style={styles.moreGroup}>
       <Text size={17} style={styles.title}>{t(title)}</Text>
       <SettingsCard>
-        {items.map(({ id, icon }, index) => <SettingsRow key={id} icon={icon} label={t(`setting_${id}`)}
+        {items.map(({ id, icon }, index) => <SettingsRow key={id} icon={icon} label={t(Platform.OS === 'ios' && id === 'lyric_desktop' ? 'setting_lyric_floating' : `setting_${id}`)}
           selected={screen === id} divider={index > 0} onPress={() => { open(id) }} />)}
       </SettingsCard>
     </View>)}

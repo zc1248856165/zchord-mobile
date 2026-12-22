@@ -1,11 +1,13 @@
-import { NativeEventEmitter, NativeModules } from 'react-native'
+import { NativeEventEmitter, NativeModules, Platform } from 'react-native'
 
 const { UserApiModule } = NativeModules
 
 let loadScriptInfo: LX.UserApi.UserApiInfo | null = null
+let session = 0
 export const loadScript = (info: LX.UserApi.UserApiInfo & { script: string }) => {
   loadScriptInfo = info
   UserApiModule.loadScript({
+    ...(Platform.OS === 'ios' ? { session: ++session } : {}),
     id: info.id,
     name: info.name,
     description: info.description,
@@ -80,6 +82,8 @@ export const onScriptAction = (handler: (event: ActionsEvent) => void): () => vo
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
   const eventEmitter = new NativeEventEmitter(UserApiModule)
   const eventListener = eventEmitter.addListener('api-action', event => {
+    // An event already queued on the RN bridge may outlive its source.
+    if (event.session != null && event.session !== session) return
     if (event.data) event.data = JSON.parse(event.data as string)
     if (event.action == 'init') {
       if (event.data.info) event.data.info = { ...loadScriptInfo, ...event.data.info }
@@ -96,5 +100,9 @@ export const onScriptAction = (handler: (event: ActionsEvent) => void): () => vo
 }
 
 export const destroy = () => {
+  if (Platform.OS === 'ios') {
+    session++
+    loadScriptInfo = null
+  }
   UserApiModule.destroy()
 }

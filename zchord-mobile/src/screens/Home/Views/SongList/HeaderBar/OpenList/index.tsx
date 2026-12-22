@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { ActivityIndicator, Keyboard, Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native'
+import { ActivityIndicator, Keyboard, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native'
+import Modal from '@/components/common/AppModal'
 import { Artwork, useMobileColors } from '@/components/MobileDesign'
 import { Icon } from '@/components/common/Icon'
 import Text from '@/components/common/Text'
@@ -88,7 +89,7 @@ export default function ImportSheet({ source: initial, sources, onClose }: Props
             <Icon name="close" size={19} color={colors.muted} />
           </Pressable>
         </View>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+        <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
           <Text size={13} color={colors.muted}>{t('playlist_choose_source')}</Text>
           <View style={styles.sources}>
             {sources.map(s => <Pressable key={s} disabled={busy} accessibilityRole="radio" accessibilityState={{ checked: s === source }}

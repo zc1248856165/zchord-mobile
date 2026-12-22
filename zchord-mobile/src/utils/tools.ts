@@ -1,10 +1,11 @@
-import { Platform, ToastAndroid, BackHandler, Linking, Dimensions, Alert, Appearance, PermissionsAndroid, AppState, StyleSheet, type ScaledSize } from 'react-native'
+import { NativeModules, Platform, ToastAndroid, BackHandler, Linking, Dimensions, Alert, Appearance, PermissionsAndroid, AppState, StyleSheet, type ScaledSize } from 'react-native'
 // import ExtraDimensions from 'react-native-extra-dimensions-android'
 import Clipboard from '@react-native-clipboard/clipboard'
 import { storageDataPrefix } from '@/config/constant'
 import { websiteOrigin } from '@/config/zchord'
 import { gzipFile, readFile, temporaryDirectoryPath, unGzipFile, unlink, writeFile } from '@/utils/fs'
-import { getSystemLocales, isIgnoringBatteryOptimization, isNotificationsEnabled, requestNotificationPermission, requestIgnoreBatteryOptimization, shareText } from '@/utils/nativeModules/utils'
+import { getSystemLocales, shareText } from '@/utils/nativeModules/utils'
+import { isIgnoringBatteryOptimization, isNotificationsEnabled, requestNotificationPermission, requestIgnoreBatteryOptimization } from '@/utils/nativeModules/androidActions'
 import musicSdk from '@/utils/musicSdk'
 import { getData, removeData, saveData } from '@/plugins/storage'
 import BackgroundTimer from 'react-native-background-timer'
@@ -27,8 +28,7 @@ export const getDeviceLanguage = async() => {
 
 
 export const isAndroid = Platform.OS === 'android'
-// @ts-expect-error
-export const osVer = Platform.constants.Release as string
+export const osVer = Platform.OS === 'android' ? Platform.constants.Release : String(Platform.Version)
 
 export const isActive = () => AppState.currentState == 'active'
 
@@ -58,7 +58,7 @@ export const TEMP_FILE_PATH = temporaryDirectoryPath + '/tempFile'
 //   // return windowSize
 // }
 
-export const checkStoragePermissions = async() => PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE)
+export const checkStoragePermissions = async() => !isAndroid || PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE)
 
 export const requestStoragePermission = async() => {
   const isGranted = await checkStoragePermissions()
@@ -107,6 +107,10 @@ export const requestStoragePermission = async() => {
  * @param position 位置
  */
 export const toast = (message: string, duration: 'long' | 'short' = 'short', position: 'top' | 'center' | 'bottom' = 'bottom') => {
+  if (Platform.OS === 'ios') {
+    NativeModules.UtilsModule.showToast(message, duration, position)
+    return
+  }
   let _duration
   switch (duration) {
     case 'long':
@@ -152,24 +156,31 @@ export const exitApp = () => {
   BackHandler.exitApp()
 }
 
+let backupJob = 0
+const backupScratchPath = () => `${temporaryDirectoryPath}/backup-${Date.now()}-${++backupJob}.json`
+
 export const handleSaveFile = async(path: string, data: any) => {
-  // if (!path.endsWith('.json')) path += '.json'
-  // const buffer = gzip(data)
-  const tempFilePath = `${temporaryDirectoryPath}/tempFile.json`
-  await writeFile(tempFilePath, JSON.stringify(data))
-  await gzipFile(tempFilePath, path)
-  await unlink(tempFilePath)
+  const tempFilePath = backupScratchPath()
+  try {
+    await writeFile(tempFilePath, JSON.stringify(data))
+    await gzipFile(tempFilePath, path)
+  } finally {
+    await unlink(tempFilePath).catch(() => {})
+  }
 }
 export const handleReadFile = async<T = unknown>(path: string): Promise<T> => {
-  let isJSON = path.endsWith('.json')
+  const isJSON = path.toLowerCase().endsWith('.json')
   let data
   if (isJSON) {
     data = await readFile(path)
   } else {
-    const tempFilePath = `${temporaryDirectoryPath}/tempFile.json`
-    await unGzipFile(path, tempFilePath)
-    data = await readFile(tempFilePath)
-    await unlink(tempFilePath)
+    const tempFilePath = backupScratchPath()
+    try {
+      await unGzipFile(path, tempFilePath)
+      data = await readFile(tempFilePath)
+    } finally {
+      await unlink(tempFilePath).catch(() => {})
+    }
   }
   data = JSON.parse(data)
 
@@ -244,6 +255,7 @@ export const clipboardWriteText = (str: string) => {
 
 
 export const checkNotificationPermission = async() => {
+  if (!isAndroid) return
   const isHide = await getData(storageDataPrefix.notificationTipEnable)
   if (isHide != null) return
   const enabled = await isNotificationsEnabled()
@@ -286,6 +298,7 @@ export const checkNotificationPermission = async() => {
 
 
 export const checkIgnoringBatteryOptimization = async() => {
+  if (!isAndroid) return
   const isHide = await getData(storageDataPrefix.ignoringBatteryOptimizationTipEnable)
   if (isHide != null) return
   const enabled = await isIgnoringBatteryOptimization()

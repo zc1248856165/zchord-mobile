@@ -62,11 +62,7 @@ const exportList = async(listInfo: LX.List.MyListInfo, path: string) => {
       list: await getListMusics(listInfo.id),
     },
   }))
-  try {
-    await handleSaveFile(`${path}/lx_list_part_${filterFileName(listInfo.name)}.lxmc`, data)
-  } catch (error: any) {
-    log.error(error.stack)
-  }
+  await handleSaveFile(`${path}/lx_list_part_${filterFileName(listInfo.name)}.lxmc`, data)
 }
 export const handleExport = (listInfo: LX.List.MyListInfo, path: string) => {
   toast(global.i18n.t('setting_backup_part_export_list_tip_zip'))
@@ -191,6 +187,17 @@ const handleUpdateMusics = async(filePaths: string[],
 }
 export const handleImportMediaFile = async(listInfo: LX.List.MyListInfo, path: string) => {
   setFetchingListStatus(listInfo.id, true)
+  try {
+    await importMediaDirectory(listInfo, path)
+  } catch (error: any) {
+    log.error(error)
+    toast(global.i18n.t('open_storage_select_managed_folder_failed_tip', { msg: error.message }), 'long')
+  } finally {
+    setFetchingListStatus(listInfo.id, false)
+  }
+}
+
+const importMediaDirectory = async(listInfo: LX.List.MyListInfo, path: string) => {
   const files = await scanAudioFiles(path)
   if (files.length) {
     const throttleUpdateMusics = createThrottleAddMusics(async(listId, musicInfos) => {
@@ -202,5 +209,4 @@ export const handleImportMediaFile = async(listInfo: LX.List.MyListInfo, path: s
     toast(global.i18n.t('list_select_local_file_temp_add_tip', { total: files.length }), 'long')
     await handleUpdateMusics(files.map(f => f.path), throttleUpdateMusics)
   } else toast(global.i18n.t('list_select_local_file_empty_tip'), 'long')
-  setFetchingListStatus(listInfo.id, false)
 }

@@ -1,6 +1,13 @@
-import { NativeModules, NativeEventEmitter } from 'react-native'
+import { NativeModules, NativeEventEmitter, Platform, processColor } from 'react-native'
+import { getLyricTimeline } from '@/plugins/lyric'
 
 const { LyricModule } = NativeModules
+const isIOS = Platform.OS === 'ios'
+const color = (value: string) => isIOS ? processColor(value) : value
+const syncTimeline = () => {
+  const { lines, offset } = getLyricTimeline()
+  LyricModule.setTimeline(lines, offset)
+}
 
 // export const themes = [
 //   { id: 'green', value: '#07c556' },
@@ -79,9 +86,9 @@ export const showDesktopLyricView = async({
     isSingleLine,
     isShowToggleAnima,
     isLock,
-    unplayColor,
-    playedColor,
-    shadowColor,
+    unplayColor: color(unplayColor),
+    playedColor: color(playedColor),
+    shadowColor: color(shadowColor),
     alpha: getAlpha(opacity),
     textSize: getTextSize(textSize),
     lyricViewX: positionX,
@@ -124,7 +131,8 @@ export const pause = async(): Promise<void> => {
  * @param romalrc lyric translation
  */
 export const setLyric = async(lyric: string, translation: string, romalrc: string): Promise<void> => {
-  return LyricModule.setLyric(lyric, translation || '', romalrc || '')
+  if (isIOS) syncTimeline()
+  else return LyricModule.setLyric(lyric, translation || '', romalrc || '')
 }
 
 export const setPlaybackRate = async(rate: number): Promise<void> => {
@@ -136,7 +144,8 @@ export const setPlaybackRate = async(rate: number): Promise<void> => {
  * @param isShowTranslation is show translation
  */
 export const toggleTranslation = async(isShowTranslation: boolean): Promise<void> => {
-  return LyricModule.toggleTranslation(isShowTranslation)
+  if (isIOS) syncTimeline()
+  else return LyricModule.toggleTranslation(isShowTranslation)
 }
 
 /**
@@ -144,7 +153,8 @@ export const toggleTranslation = async(isShowTranslation: boolean): Promise<void
  * @param isShowRoma is show roma lyric
  */
 export const toggleRoma = async(isShowRoma: boolean): Promise<void> => {
-  return LyricModule.toggleRoma(isShowRoma)
+  if (isIOS) syncTimeline()
+  else return LyricModule.toggleRoma(isShowRoma)
 }
 
 /**
@@ -162,7 +172,7 @@ export const toggleLock = async(isLock: boolean): Promise<void> => {
  * @param shadowColor
  */
 export const setColor = async(unplayColor: string, playedColor: string, shadowColor: string): Promise<void> => {
-  return LyricModule.setColor(unplayColor, playedColor, shadowColor)
+  return LyricModule.setColor(color(unplayColor), color(playedColor), color(shadowColor))
 }
 
 /**
@@ -210,11 +220,11 @@ export const setLyricTextPosition = async(textX: LX.AppSetting['desktopLyric.tex
 }
 
 export const checkOverlayPermission = async(): Promise<void> => {
-  return LyricModule.checkOverlayPermission()
+  if (!isIOS) return LyricModule.checkOverlayPermission()
 }
 
 export const openOverlayPermissionActivity = async(): Promise<void> => {
-  return LyricModule.openOverlayPermissionActivity()
+  if (!isIOS) return LyricModule.openOverlayPermissionActivity()
 }
 
 export const onPositionChange = (handler: (position: { x: number, y: number }) => void): () => void => {

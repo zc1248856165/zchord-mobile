@@ -4,7 +4,7 @@ import { getData, removeData, saveData } from '@/plugins/storage'
 import { migrateOldSetting, migrateSetting } from './migrateSetting'
 import settingState from '@/store/setting/state'
 import { migrateMetaData, migrateListData } from './migrate'
-import { exitApp, tipDialog } from '@/utils/tools'
+import { exitApp, isAndroid, tipDialog } from '@/utils/tools'
 
 // 业务相关工具方法
 
@@ -91,6 +91,8 @@ export const initSetting = async() => {
         await migrateListData()
         await migrateMetaData()
       } catch (err: any) {
+        // iOS presents the retry dialog in the startup error handler.
+        if (!isAndroid) throw err
         void tipDialog({
           title: '数据迁移失败 (Failed to migrate data)',
           message: `请截图并在 GitHub 反馈。为了防止数据丢失，应用将停止运行。错误信息：\n${(err.stack ?? err.message) as string}`,

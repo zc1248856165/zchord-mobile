@@ -21,6 +21,7 @@ DerivedData
 *.ipa
 *.xcuserstate
 ios/.xcode.env.local
+/ios/com.apple.DeveloperTools/
 
 # Android/IntelliJ
 #
@@ -61,6 +62,8 @@ buck-out/
 
 # Ruby / CocoaPods
 /ios/Pods/
+# The offline build uses absolute paths to local podspecs.
+/ios/Podfile.lock
 /vendor/bundle/
 
 # testing

@@ -1,0 +1,1 @@
+export { delayUpdateMusicInfo } from './applePlayer'

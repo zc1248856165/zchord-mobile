@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "moduleSuffixes": [".ios", ".native", ""],
+    "noEmit": true
+  },
+  "include": ["src/app.ts", "src/types/**/*.d.ts"]
+}

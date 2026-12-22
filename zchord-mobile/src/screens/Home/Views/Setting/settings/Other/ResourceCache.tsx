@@ -44,6 +44,8 @@ export default memo(() => {
         resetIgnoringBatteryOptimizationCheck(),
       ]).then(() => {
         toast(t('setting_other_cache_clear_success_tip'))
+      }).catch((err: Error) => {
+        toast(err.message, 'long')
       }).finally(() => {
         handleGetAppCacheSize()
         setCleaning(false)

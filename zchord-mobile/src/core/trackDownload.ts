@@ -283,13 +283,19 @@ async function transferTask(job: DownloadTask) {
     updateTask(id, { status: 'saving' })
     const existing = new Map((await readDir(folder)).map(file => [file.name.toLowerCase(), file]))
     const name = availableName(filename(track, job.filenameTemplate), ext, existing)
+    let copied = false
     const file = await copyFile(sourceFile, `${folder}/${name}`).then(async() => {
+      copied = true
       const entry = (await readDir(folder)).find(file => file.name === name && file.isFile)
       if (!entry?.size) throw new DownloadError('save', 'Saved file could not be verified')
       return entry
     }).catch(async(error: unknown) => {
-      const incomplete = (await readDir(folder).catch(() => [])).find(file => file.name === name && file.isFile)
-      if (incomplete) await deleteStorageFile(incomplete.path).catch(() => {})
+      // iOS copyItem fails if a file with this name appears after the directory listing.
+      // Never remove a file we didn't create.
+      if (copied || Platform.OS === 'android') {
+        const incomplete = (await readDir(folder).catch(() => [])).find(file => file.name === name && file.isFile)
+        if (incomplete) await deleteStorageFile(incomplete.path).catch(() => {})
+      }
       throw error instanceof Error ? error : new DownloadError('save', 'Could not save audio')
     })
     await rememberDownload(track, { folder, name: file.name, size: file.size, uri: file.path })
@@ -325,10 +331,6 @@ async function runQueue() {
 export async function downloadTracks(tracks: LX.Music.MusicInfo[], options?: { quality?: LX.Quality }) {
   const t = global.i18n.t.bind(global.i18n)
   if (state.choosing) return false
-  if (Platform.OS !== 'android') {
-    toast(t('track_download_android'))
-    return false
-  }
 
   state.choosing = true
   try {

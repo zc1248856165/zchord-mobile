@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 
 import ConfirmAlert, { type ConfirmAlertType } from '@/components/common/ConfirmAlert'
@@ -40,6 +41,11 @@ export default forwardRef<DesktopLyricEnableType, {}>((props, ref) => {
         await showDesktopLyric()
       } catch (err) {
         console.log(err)
+        if (Platform.OS === 'ios') {
+          updateSetting({ 'desktopLyric.enable': false })
+          toast(t('setting_lyric_floating_failed'))
+          return
+        }
         handleShowModal()
         // return false
       }

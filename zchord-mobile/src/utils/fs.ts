@@ -38,6 +38,7 @@ export const unlink = async(path: string) => FileSystem.unlink(path)
 export const mkdir = async(path: string) => FileSystem.mkdir(path)
 
 export const stat = async(path: string) => FileSystem.stat(path)
+export const openIncomingFile = stat
 export const hash = async(path: string, algorithm: HashAlgorithm) => FileSystem.hash(path, algorithm)
 
 export const readFile = async(path: string, encoding?: Encoding) => FileSystem.readFile(path, encoding)

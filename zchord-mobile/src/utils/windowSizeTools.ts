@@ -1,4 +1,4 @@
-import { Dimensions, StatusBar } from 'react-native'
+import { Dimensions, Platform, StatusBar } from 'react-native'
 import { getWindowSize as getWindowSizeRaw } from './nativeModules/utils'
 // import { log } from './log'
 
@@ -13,10 +13,11 @@ export const getWindowSize = async() => {
 }
 
 export const windowSizeTools = {
-  size: {
-    width: 0,
-    height: 0,
-  },
+  // The scaling helpers can be loaded before async initialization completes.
+  size: Platform.OS === 'ios' ? {
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height,
+  } : { width: 0, height: 0 },
   listeners: [] as SizeHandler[],
   getSize() {
     return this.size

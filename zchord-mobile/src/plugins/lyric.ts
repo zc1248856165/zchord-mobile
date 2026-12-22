@@ -10,6 +10,7 @@ const lrcTools = {
   lrc: null as Lyric | null,
   currentLineData: { line: 0, text: '' },
   currentLines: [] as Lines,
+  offset: 0,
   playHooks: [] as PlayHook[],
   setLyricHooks: [] as SetLyricHook[],
   isPlay: false,
@@ -24,7 +25,7 @@ const lrcTools = {
     this.lrc = new Lyric({
       onPlay: this.onPlay.bind(this),
       onSetLyric: this.onSetLyric.bind(this),
-      offset: 100, // offset time(ms), default is 150 ms
+      globalOffset: 100,
     })
   },
   onPlay(line: number, text: string) {
@@ -33,8 +34,9 @@ const lrcTools = {
     this.currentLineData.text = text
     for (const hook of this.playHooks) hook(line, text)
   },
-  onSetLyric(lines: Lines) {
+  onSetLyric(lines: Lines, offset: number, globalOffset: number) {
     this.currentLines = lines
+    this.offset = offset + globalOffset
     this.currentLineData.line = 0
     this.currentLineData.text = ''
     for (const hook of this.playHooks) hook(-1, '')
@@ -66,6 +68,9 @@ const lrcTools = {
 export const init = async() => {
   lrcTools.init()
 }
+
+// The native background timer uses the same parsed timestamps and translations as the player.
+export const getLyricTimeline = () => ({ lines: lrcTools.currentLines, offset: lrcTools.offset })
 
 export const setLyric = (lyric: string, translation?: string, romalrc?: string) => {
   lrcTools.isPlay = false

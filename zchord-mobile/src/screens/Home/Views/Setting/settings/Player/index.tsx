@@ -22,6 +22,7 @@ import Text from '@/components/common/Text'
 import { useSettingValue } from '@/store/setting/hook'
 import { useTheme } from '@/store/theme/hook'
 import { updateSetting } from '@/core/common'
+import { isAndroid } from '@/utils/tools'
 import { useI18n } from '@/lang'
 
 
@@ -49,10 +50,10 @@ export default memo(() => {
       <Text size={16} style={{ fontWeight: '700' }}>{t('settings_audio_engine')}</Text>
       <SettingsCard>
         <IsHandleAudioFocus />
-        <IsEnableAudioOffload />
+        {isAndroid && <IsEnableAudioOffload />}
         <MaxCache />
       </SettingsCard>
-      <Text size={12} color={theme['c-font-label']}>{t('setting_play_engine_restart_hint')}</Text>
+      <Text size={12} color={theme['c-font-label']}>{t(isAndroid ? 'setting_play_engine_restart_hint' : 'ios_engine_restart_hint')}</Text>
     </Section>
   )
 })
@@ -67,7 +68,7 @@ export function LyricsSettings() {
     </SettingsCard>
     <SettingsCard>
       <IsShowBluetoothLyric />
-      <IsShowBluetoothFullLyric />
+      {isAndroid && <IsShowBluetoothFullLyric />}
     </SettingsCard>
   </Section>
 }

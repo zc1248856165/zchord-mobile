@@ -13,7 +13,7 @@ Android applicationId 和 Java namespace 为 `cn.zichord.music`，iOS 主应用 
 在 `zchord-mobile/` 目录使用 Node.js 18 或更新版本运行 `npm ci`。运行 `npm start` 可单独启动 Metro，端口为 8082。
 
 - Android 使用 JDK 17、SDK Platform 36、Build Tools 35.0.0 和 NDK 26.1.10909125。通过 `ANDROID_HOME` 或 `android/local.properties` 指定 SDK 路径。运行 `npm run dev` 启动调试，或在 IDEA 中导入 `android/`。
-- iOS 在 macOS 上安装 Xcode 和 CocoaPods，在 `ios/` 目录运行 `pod install`，再回到 `zchord-mobile/` 运行 `npm run ios`。iOS 构建和运行仍需验证。
+- iOS 目标系统为 iOS / iPadOS 14.0 及以上。安装完整 Xcode、模拟器和 Bundler 后，在当前目录依次运行 `bundle install`、`npm run ios:pods` 和 `npm run ios`。详见 [iOS 构建与验收说明](ios/README.md)。
 
 ## 应用图标
 

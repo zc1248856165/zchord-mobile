@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Modal, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native'
+import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native'
+import Modal from '@/components/common/AppModal'
 import { useI18n } from '@/lang'
 import { useMobileColors } from '@/components/MobileDesign'
 import { useSettingValue } from '@/store/setting/hook'

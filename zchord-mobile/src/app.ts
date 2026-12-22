@@ -3,10 +3,10 @@ import { init as initLog } from '@/utils/log'
 import { bootLog, getBootLog } from '@/utils/bootLog'
 import '@/config/globalData'
 import { getFontSize } from '@/utils/data'
-import { exitApp } from './utils/nativeModules/utils'
+import { retryStartup } from './utils/nativeModules/utils'
 import { windowSizeTools } from './utils/windowSizeTools'
 import { listenLaunchEvent } from './navigation/regLaunchedEvent'
-import { tipDialog } from './utils/tools'
+import { isAndroid, tipDialog } from './utils/tools'
 
 console.log('starting app...')
 listenLaunchEvent()
@@ -36,10 +36,10 @@ void Promise.all([getFontSize(), windowSizeTools.init()]).then(async([fontSize])
       void tipDialog({
         title: '初始化失败 (Init Failed)',
         message: `Boot Log:\n${tryGetBootLog()}\n\n${(err.stack ?? err.message) as string}`,
-        btnText: 'Exit',
+        btnText: isAndroid ? 'Exit' : '重试 (Retry)',
         bgClose: false,
       }).then(() => {
-        exitApp()
+        retryStartup()
       })
       return
     }
@@ -57,10 +57,10 @@ void Promise.all([getFontSize(), windowSizeTools.init()]).then(async([fontSize])
       void tipDialog({
         title: 'Error',
         message: err.message,
-        btnText: 'Exit',
+        btnText: isAndroid ? 'Exit' : '重试 (Retry)',
         bgClose: false,
       }).then(() => {
-        exitApp()
+        retryStartup()
       })
     })
   })
@@ -68,9 +68,9 @@ void Promise.all([getFontSize(), windowSizeTools.init()]).then(async([fontSize])
   void tipDialog({
     title: '初始化失败 (Init Failed)',
     message: `Boot Log:\n\n${(err.stack ?? err.message) as string}`,
-    btnText: 'Exit',
+    btnText: isAndroid ? 'Exit' : '重试 (Retry)',
     bgClose: false,
   }).then(() => {
-    exitApp()
+    retryStartup()
   })
 })

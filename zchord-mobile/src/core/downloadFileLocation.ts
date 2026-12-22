@@ -19,6 +19,10 @@ export function downloadFileLocation(folder: string, name: string, uri?: string)
       // Use the provider's URI if the document ID cannot be decoded.
     }
   }
+  // readDir may have resolved an old iOS container or a moved folder bookmark.
+  if (folder.startsWith('/') && uri?.startsWith('/') && uri.endsWith(`/${name}`)) {
+    return { directory: uri.slice(0, -name.length - 1), full: uri }
+  }
   if (folder.startsWith('/')) return { directory: folder, full: `${folder.replace(/\/$/, '')}/${name}` }
   return { directory: folder, full: uri ?? folder }
 }

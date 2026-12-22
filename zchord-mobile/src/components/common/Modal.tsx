@@ -1,6 +1,7 @@
 // import { createStyle } from '@/utils/tools'
 import { useImperativeHandle, forwardRef, useState, useMemo } from 'react'
-import { Modal, TouchableWithoutFeedback, View, type ModalProps as _ModalProps } from 'react-native'
+import { TouchableWithoutFeedback, View, type ModalProps as _ModalProps } from 'react-native'
+import Modal from '@/components/common/AppModal'
 import { useStatusbarHeight } from '@/store/common/hook'
 // import { useWindowSize } from '@/utils/hooks'
 

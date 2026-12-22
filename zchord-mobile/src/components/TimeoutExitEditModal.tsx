@@ -3,7 +3,7 @@ import ConfirmAlert, { type ConfirmAlertType } from '@/components/common/Confirm
 import Text from '@/components/common/Text'
 import { View } from 'react-native'
 import Input, { type InputType } from '@/components/common/Input'
-import { createStyle, toast } from '@/utils/tools'
+import { createStyle, isAndroid, toast } from '@/utils/tools'
 import { useTheme } from '@/store/theme/hook'
 import { cancelTimeoutExit, getTimeoutExitTime, onTimeUpdate, startTimeoutExit, stopTimeoutExit, useTimeoutExitTimeInfo } from '@/core/player/timeoutExit'
 import { useI18n } from '@/lang'
@@ -40,7 +40,7 @@ const Status = () => {
             <Text>{t('timeout_exit_tip_on', { time: formatTime(exitTimeInfo.time) })}</Text>
           )
       }
-      {exitTimeInfo.isPlayedStop ? <Text color={theme['c-font-label']} size={13}>{t('timeout_exit_btn_wait_tip')}</Text> : null}
+      {exitTimeInfo.isPlayedStop ? <Text color={theme['c-font-label']} size={13}>{t(isAndroid ? 'timeout_exit_btn_wait_tip' : 'ios_timer_wait')}</Text> : null}
     </View>
   )
 }
@@ -110,7 +110,7 @@ export const useTimeInfo = () => {
       if (time < 0) {
         if (active) {
           setExitTimeInfo({
-            cancelText: isPlayedStop ? t('timeout_exit_btn_wait_cancel') : '',
+            cancelText: isPlayedStop ? t(isAndroid ? 'timeout_exit_btn_wait_cancel' : 'timeout_exit_btn_cancel') : '',
             confirmText: '',
             isPlayedStop,
             active: false,

@@ -8,7 +8,7 @@ import BackgroundTimer from 'react-native-background-timer'
 import playerState from '@/store/player/state'
 import settingState from '@/store/setting/state'
 import { onScreenStateChange } from '@/utils/nativeModules/utils'
-import { AppState } from 'react-native'
+import { AppState, Platform } from 'react-native'
 
 const delaySavePlayInfo = throttleBackgroundTimer(() => {
   void savePlayInfo({
@@ -153,7 +153,8 @@ export default () => {
   }
 
   const handleScreenStateChanged: Parameters<typeof onScreenStateChange>[0] = (state) => {
-    isScreenOn = state == 'ON'
+    // iOS keeps audio active while locked. Continue saving progress and preloading the next URL.
+    isScreenOn = Platform.OS === 'ios' || state == 'ON'
     if (isScreenOn) {
       if (playerState.isPlay) startUpdateTimeout()
     } else clearUpdateTimeout()

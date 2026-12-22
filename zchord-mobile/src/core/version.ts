@@ -5,7 +5,7 @@ import versionState, { type InitState } from '@/store/version/state'
 import { getIgnoreVersion, getIgnoreVersionFailTipTime, saveIgnoreVersion, saveIgnoreVersionFailTipTime } from '@/utils/data'
 import { showVersionModal } from '@/navigation'
 import { Navigation } from 'react-native-navigation'
-import { toast } from '@/utils/tools'
+import { isAndroid, toast } from '@/utils/tools'
 
 export const showModal = () => {
   if (versionState.showModal) return
@@ -70,6 +70,7 @@ export const checkUpdate = async({ quiet = false }: { quiet?: boolean } = {}) =>
 }
 
 export const downloadUpdate = () => {
+  if (!isAndroid) return
   versionActions.setVersionInfo({ status: 'downloading' })
   versionActions.setProgress({ total: 0, current: 0 })
 

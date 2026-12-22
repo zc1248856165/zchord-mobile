@@ -5,7 +5,8 @@ import { compareVer, sizeFormate } from '@/utils'
 
 import Button from '@/components/common/Button'
 import { updateApp } from '@/utils/version'
-import { createStyle } from '@/utils/tools'
+import { createStyle, isAndroid, openUrl, toast } from '@/utils/tools'
+import { downloadOrigin } from '@/config/zchord'
 import { useTheme } from '@/store/theme/hook'
 import { type VersionInfo } from '@/store/version/state'
 import Text from '@/components/common/Text'
@@ -93,7 +94,7 @@ const VersionModal = ({ componentId }: { componentId: string }) => {
       setTitle(t('version_title_latest'))
       setTip('')
       ignoreBtnConfig.show = false
-      setConfirmBtn({ text: t('version_btn_new'), show: false, disabled: true })
+      setConfirmBtn({ text: t(isAndroid ? 'version_btn_new' : 'ios_view_release'), show: false, disabled: true })
       setCloseBtnText(t('version_btn_close'))
     } else if (versionInfo.isUnknown) {
       setTitle(t('version_title_unknown'))
@@ -125,7 +126,7 @@ const VersionModal = ({ componentId }: { componentId: string }) => {
           setTitle(t('version_title_checking'))
           setTip('')
           ignoreBtnConfig.show = false
-          setConfirmBtn({ text: t('version_btn_new'), show: false, disabled: true })
+          setConfirmBtn({ text: t(isAndroid ? 'version_btn_new' : 'ios_view_release'), show: false, disabled: true })
           setCloseBtnText(t('version_btn_close'))
           break
         case 'error':
@@ -143,8 +144,8 @@ const VersionModal = ({ componentId }: { componentId: string }) => {
           setTip('')
           ignoreBtnConfig.show = true
           ignoreBtnConfig.disabled = false
-          setConfirmBtn({ text: t('version_btn_new'), show: true, disabled: false })
-          // setTip(t('version_btn_new'))
+          setConfirmBtn({ text: t(isAndroid ? 'version_btn_new' : 'ios_view_release'), show: true, disabled: false })
+          // setTip(t(isAndroid ? 'version_btn_new' : 'ios_view_release'))
           setCloseBtnText(t('version_btn_close'))
           break
       }
@@ -166,6 +167,8 @@ const VersionModal = ({ componentId }: { componentId: string }) => {
   const handleConfirm = () => {
     if (versionInfo.isLatest || versionInfo.isUnknown) {
       void checkUpdate()
+    } else if (!isAndroid) {
+      void openUrl(downloadOrigin + '/latest').catch(() => { toast(t('settings_link_failed')) })
     } else if (versionInfo.status == 'downloaded') {
       void updateApp()
     } else if (versionInfo.status == 'idle' || versionInfo.status == 'error') {

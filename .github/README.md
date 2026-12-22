@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://zchord.wikicv.cn/">临时官网</a> ·
   <a href="https://github.com/zc1248856165/zchord-mobile/releases/latest">下载 Android 版</a> ·
+  <a href="https://github.com/zc1248856165/zchord-mobile/releases">iOS 测试包</a> ·
   <a href="../zchord-mobile/CHANGELOG.md">更新记录</a>
 </p>
 
@@ -69,10 +70,12 @@
 
 前往 [GitHub Releases](https://github.com/zc1248856165/zchord-mobile/releases/latest) 下载 APK。多数新款安卓手机可以选择 `arm64-v8a`，不确定设备架构时选 `universal` 通用包。下载页提供 SHA-256 校验文件。
 
+iOS 测试包可在[全部发布版本](https://github.com/zc1248856165/zchord-mobile/releases)中找到，支持 iOS 14 及以上的 arm64 真机。文件名带有 `unsigned` 的 IPA 尚未签名，普通 iPhone 直接下载后无法安装。
+
 ## 项目来源与开发
 
 知弦基于 [LX Music Mobile](https://github.com/lyswhut/lx-music-mobile) 开发，沿用其播放、歌单与歌词功能，重新设计了应用图标、主题、播放器和设置界面，并接入知弦的歌单和榜单接口。
 
-源码位于 [zchord-mobile](../zchord-mobile/)。Android 开发需要 Node.js 18 或更高版本、JDK 17 和 Android SDK。仓库包含 iOS 工程，目前仅发布 Android 安装包。
+源码位于 [zchord-mobile](../zchord-mobile/)。Android 开发需要 Node.js 18 或更高版本、JDK 17 和 Android SDK。iOS 开发请参阅 [iOS 构建与验收说明](../zchord-mobile/ios/README.md)。
 
 [开发说明](../zchord-mobile/README.md) · [上游说明](../zchord-mobile/UPSTREAM.md) · [Apache 2.0 许可证](../zchord-mobile/LICENSE)

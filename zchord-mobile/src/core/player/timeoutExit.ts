@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Platform } from 'react-native'
+import { setPause } from '@/plugins/player'
 import BackgroundTimer from 'react-native-background-timer'
 import { exitApp } from '@/core/common'
 import playerState from '@/store/player/state'
@@ -8,7 +10,7 @@ type Hook = (time: number, isPlayedStop: boolean) => void
 
 const timeoutTools = {
   bgTimeout: null as number | null,
-  timeout: null as NodeJS.Timer | null,
+  timeout: null as ReturnType<typeof setInterval> | null,
   startTime: 0,
   time: -1,
   timeHooks: [] as Hook[],
@@ -16,6 +18,8 @@ const timeoutTools = {
     if (settingState.setting['player.timeoutExitPlayed'] && playerState.isPlay) {
       global.lx.isPlayedStop = true
       this.callHooks()
+    } else if (Platform.OS === 'ios') {
+      void setPause()
     } else {
       exitApp('Timeout Exit')
     }

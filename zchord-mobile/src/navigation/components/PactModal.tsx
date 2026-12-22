@@ -3,12 +3,12 @@ import { View, ScrollView, Alert } from 'react-native'
 import { Navigation } from 'react-native-navigation'
 
 import Button from '@/components/common/Button'
-import { createStyle, openUrl } from '@/utils/tools'
+import { createStyle, isAndroid, openUrl } from '@/utils/tools'
 import { useSettingValue } from '@/store/setting/hook'
 import { useTheme } from '@/store/theme/hook'
 import Text from '@/components/common/Text'
 import ModalContent from './ModalContent'
-import { exitApp } from '@/utils/nativeModules/utils'
+import { exitApp } from '@/utils/nativeModules/androidActions'
 import { updateSetting } from '@/core/common'
 import { checkUpdate } from '@/core/version'
 import { initDeeplink } from '@/core/init/deeplink'
@@ -72,8 +72,8 @@ const Footer = ({ componentId }: { componentId: string }) => {
   const [time, setTime] = useState(20)
 
   const handleRejct = () => {
-    exitApp()
-    // Navigation.dismissOverlay(componentId)
+    if (isAndroid) exitApp()
+    else Alert.alert('未接受许可协议', '未同意协议前无法使用知弦音乐。你可以返回主屏幕，或继续阅读协议。')
   }
 
   const handleConfirm = () => {

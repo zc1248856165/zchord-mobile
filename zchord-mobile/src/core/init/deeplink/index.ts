@@ -3,7 +3,7 @@ import { errorDialog } from './utils'
 import { handleMusicAction } from './musicAction'
 import { handlePlayerAction, type PlayerAction } from './playerAction'
 import { handleSonglistAction } from './songlistAction'
-import { extname, stat } from '@/utils/fs'
+import { extname, openIncomingFile } from '@/utils/fs'
 import { handleFileMusicAction, handleFileJSAction, handleFileLXMCAction } from './fileAction'
 
 
@@ -42,9 +42,9 @@ const handleLinkAction = async(link: string) => {
 }
 
 const handleFileAction = async(link: string) => {
-  const file = await stat(link)
-  // console.log(file)
-  switch (extname(file.name)) {
+  const file = await openIncomingFile(link)
+  switch (extname(file.name).toLowerCase()) {
+    case 'bin':
     case 'json':
     case 'lxmc':
       await handleFileLXMCAction(file)

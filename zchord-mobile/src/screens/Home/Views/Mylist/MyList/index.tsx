@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { StyleSheet, Modal, ScrollView, View } from 'react-native'
+import { StyleSheet, ScrollView, View } from 'react-native'
+import Modal from '@/components/common/AppModal'
 import DownloadSettings, { DownloadManager } from '../../Setting/settings/Download'
 import { MobileButton, useMobileColors } from '@/components/MobileDesign'
 import { useI18n } from '@/lang'
@@ -42,7 +43,7 @@ export default ({ lists, onOpen }: {
       {downloadView === 'manager' && <DownloadManager onClose={() => { setDownloadView(null) }}
         onOpenSettings={() => { setDownloadView('settings') }} />}
       {downloadView === 'settings' && <Modal animationType="slide" onRequestClose={() => { setDownloadView('manager') }}>
-        <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.downloadSettings}>
+        <ScrollView automaticallyAdjustKeyboardInsets style={{ backgroundColor: colors.background }} contentContainerStyle={styles.downloadSettings}>
           <View style={styles.back}>
             <MobileButton label={t('download_manager')} tone="plain" onPress={() => { setDownloadView('manager') }} />
           </View>

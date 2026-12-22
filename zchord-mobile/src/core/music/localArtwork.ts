@@ -71,6 +71,15 @@ async function searchCover(query: CoverSong, source: LX.OnlineSource) {
 const identity = (song: LocalSong) => JSON.stringify([song.id, song.name, song.singer, song.meta.albumName, song.meta.picUrl])
 export const cachedArtwork = (song: LocalSong) => resolved.get(identity(song))
 
+// A cover-only edit leaves the song identity unchanged. Discard both misses
+// and in-flight lookups so an old image cannot overwrite the edited artwork.
+export function invalidateLocalArtwork(song: LocalSong) {
+  const key = identity(song)
+  resolved.delete(key)
+  misses.delete(key)
+  pending.delete(key)
+}
+
 async function resolveCover(song: LocalSong) {
   const embedded = await limited(readPic(song.meta.filePath), 3500)
   const existing = await usable(embedded) || await usable(song.meta.picUrl)
@@ -129,9 +138,11 @@ export async function getLocalArtwork(song: LocalSong, priority = false): Promis
       key,
       start() {
         void resolveCover(song).catch(() => '').then(url => {
-          if (url) remember(resolved, key, url)
-          else remember(misses, key, Date.now() + 30000)
-          pending.delete(key)
+          if (pending.get(key) === result) {
+            if (url) remember(resolved, key, url)
+            else remember(misses, key, Date.now() + 30000)
+            pending.delete(key)
+          }
           running--
           resolve(url)
           drain()

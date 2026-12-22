@@ -1,5 +1,5 @@
 import { memo, useRef } from 'react'
-import { View } from 'react-native'
+import { Platform, View } from 'react-native'
 
 import CheckBoxItem from '../../components/CheckBoxItem'
 
@@ -21,7 +21,8 @@ export default memo(() => {
 
   return (
     <View style={styles.content}>
-      <CheckBoxItem check={isEnable} onChange={(enable) => { void handleChangeEnableDesktopLyric(enable) }} label={t('setting_lyric_desktop_enable')} />
+      <CheckBoxItem check={isEnable} onChange={(enable) => { void handleChangeEnableDesktopLyric(enable) }} label={t('setting_lyric_desktop_enable')}
+        hint={Platform.OS === 'ios' ? t('setting_lyric_floating_hint') : undefined} />
       <DesktopLyricEnable ref={desktopLyricEnableRef} />
     </View>
   )

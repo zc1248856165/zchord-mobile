@@ -1,4 +1,5 @@
 import { addListMusics, removeListMusics, updateListMusicPosition, updateListMusics } from '@/core/list'
+import { invalidateLocalArtwork } from '@/core/music/localArtwork'
 import { playList, playListById, playNext } from '@/core/player/player'
 import { addTempPlayList } from '@/core/player/tempPlayList'
 import settingState from '@/store/setting/state'
@@ -51,6 +52,7 @@ export const handleUpdateMusicPosition = (position: number, listId: SelectInfo['
 }
 
 export const handleUpdateMusicInfo = (listId: SelectInfo['listId'], musicInfo: LX.Music.MusicInfoLocal, newInfo: Metadata) => {
+  invalidateLocalArtwork(musicInfo)
   void updateListMusics([
     {
       id: listId,

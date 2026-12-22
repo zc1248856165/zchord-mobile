@@ -7,7 +7,7 @@ import SourcePicker from '@/components/SourcePicker'
 import { platformSources, readSourcePreferences, enabledSources } from '@/core/sourcePreferences'
 import { useSettingValue } from '@/store/setting/hook'
 import { updateSetting } from '@/core/common'
-import { toast } from '@/utils/tools'
+import { isAndroid, toast } from '@/utils/tools'
 import CheckBoxItem from '../../components/CheckBoxItem'
 import Source from './Source'
 import SourceName from './SourceName'
@@ -29,11 +29,11 @@ export default memo(function BasicSettings() {
   const t = useI18n()
   const horizontal = useHorizontalMode()
   return <Section title={t('setting_basic')}>
-    <SettingsCard>
+    {isAndroid && <SettingsCard>
       <IsShowBackBtn />
       <IsShowExitBtn />
       {!horizontal && <AppActions />}
-    </SettingsCard>
+    </SettingsCard>}
     <SettingsCard>
       <IsHomePageScroll />
       <IsUseSystemFileSelector />
@@ -50,7 +50,7 @@ export function AppearanceSettings() {
     <FontSize />
     <SettingsCard>
       <IsAutoHidePlayBar />
-      <IsAlwaysKeepStatusbarHeight />
+      {isAndroid && <IsAlwaysKeepStatusbarHeight />}
     </SettingsCard>
     <DrawerLayoutPosition />
   </Section>
