@@ -1,6 +1,6 @@
 # 知弦音乐移动端 · zchord-mobile
 
-知弦音乐的正式官网域名为 `www.zchord.cn`。备案期间，请访问临时官网 [zchord.wikicv.cn](https://zchord.wikicv.cn/)。
+[知弦音乐官网](https://music.zchord.cn/) · [iOS 下载与安装说明](https://music.zchord.cn/#ios)
 
 [下载 Android 版](https://github.com/zc1248856165/zchord-mobile/releases/latest) · [更新记录](CHANGELOG.md)
 
