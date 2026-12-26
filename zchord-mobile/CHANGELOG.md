@@ -77,7 +77,7 @@
 ### 版本信息
 
 - 从 1.9.4 迭代至 1.10.0，构建号 82。Android 通用包版本码为 82000，ARM64 包为 82003。
-- 正式官网域名为 `www.zchord.cn`。备案期间，请访问临时官网 [zchord.wikicv.cn](https://zchord.wikicv.cn/)。
+- [知弦音乐官网](https://music.zchord.cn/)
 - [下载 Android 安装包](https://github.com/zc1248856165/zchord-mobile/releases/tag/v1.10.0)
 
 ---
