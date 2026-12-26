@@ -5,7 +5,7 @@
 <h1 align="center">知弦音乐 · ZChord Mobile</h1>
 
 <p align="center">
-  <a href="https://zchord.wikicv.cn/">临时官网</a> ·
+  <a href="https://music.zchord.cn/">官网</a> ·
   <a href="https://github.com/zc1248856165/zchord-mobile/releases/latest">下载 Android 版</a> ·
   <a href="https://github.com/zc1248856165/zchord-mobile/releases/tag/ios-v1.12.0-84">iOS 测试包</a> ·
   <a href="#ios">巨魔安装说明</a> ·
@@ -13,8 +13,6 @@
 </p>
 
 <p align="center"><sub>知弦音乐基于洛雪音乐移动版（LX Music Mobile）修改而来。此安装包仅供个人测试，请在安装后 24 小时内卸载应用并删除 APK 或 IPA 文件。</sub></p>
-
-> 知弦音乐的正式官网域名为 `www.zchord.cn`。备案期间，请访问临时官网 [zchord.wikicv.cn](https://zchord.wikicv.cn/)。
 
 知弦音乐是一款基于 React Native 的移动端音乐播放器，支持搜索歌曲、浏览歌单和排行榜、播放本地音乐、查看歌词，以及管理收藏和下载。
 
